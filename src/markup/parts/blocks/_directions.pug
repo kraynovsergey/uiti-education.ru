@@ -1,0 +1,91 @@
+-
+	const directions = [
+		{
+			code: '27.03.03',
+			href: '27-03-03.html',
+			title: 'Системный анализ и управление',
+			profile: 'Профиль «Системный анализ и управление бизнес-процессами»',
+			text: 'Учишься разбирать сложные системы и бизнес-процессы, работать с данными и ИИ, моделировать решения и управлять ИТ-проектами. Практика — с первого курса.',
+			image: 'img/directions/analysis@1x.jpg',
+			alt: 'Студенты за компьютерами на занятии по системному анализу',
+			topics: [
+				'Системный анализ',
+				'Анализ больших данных',
+				'ИИ и машинное обучение',
+				'Бизнес-процессы и ERP-системы',
+				'Базы данных',
+				'Интерфейсы и UX-дизайн',
+				'Математическое моделирование',
+				'Управление проектами',
+				'Защита информации'
+			]
+		},
+		{
+			code: '43.03.02',
+			href: '43-03-02.html',
+			title: 'Туризм',
+			profile: 'Профиль «Внутренний и международный туризм»',
+			text: 'Учишься создавать и продвигать туристские продукты, организовывать путешествия по России и за рубежом, работать с клиентами, партнёрами и гостиничным сервисом.',
+			image: 'img/directions/tourism@1x.jpg',
+			alt: 'Студенты разбирают туристический маршрут по карте Кавказа',
+			topics: [
+				'Основы туристской деятельности',
+				'Организация туризма',
+				'Международный туризм',
+				'Внутренний туризм',
+				'Гостиничный сервис',
+				'Экскурсионная деятельность',
+				'Маркетинг в туризме',
+				'Правовое регулирование туризма',
+				'Иностранный язык в туризме'
+			]
+		}
+	]
+	const directionFacts = [
+		{ label: 'Срок', value: '4 года' },
+		{ label: 'Форма', value: 'Очная' },
+		{ label: 'Квалификация', value: 'Бакалавр' }
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='389')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='283')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Направления обучения', href: 'napravleniya.html', current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Направления обучения
+			p.directions-banner__lead Два направления бакалавриата — «Туризм» и «Системный анализ и управление». Очная форма, 4 года. Приём — с 2027/2028 учебного года.
+
+each item, index in directions
+	article.section.direction(class=index === directions.length - 1 && 'direction--last')
+		.container.direction__body
+			.direction__featured
+				.direction__media
+					+picture(item.image, 'direction__photo')(width='760', height='560', alt=item.alt)
+					p.direction__badge Приём на 2027/2028 учебный год
+				.direction__info
+					ul.direction__tags
+						li.direction__chip.nums= item.code
+						li.direction__chip Бакалавриат
+					h2.direction__title= item.title
+					p.direction__profile= item.profile
+					dl.direction__facts
+						each fact in directionFacts
+							.direction__fact
+								dt.direction__fact-label= fact.label
+								dd.direction__fact-value= fact.value
+					p.direction__text= item.text
+					.direction__actions
+						+btn('Подробнее о программе', item.href)
+						button.btn.btn--outline.js-apply-open(type='button', data-program=item.code, aria-haspopup='dialog', aria-controls='apply-request')
+							span.btn__text Подать заявку
+			.direction__study
+				h3.direction__study-title Что будешь изучать
+				ul.direction__chips
+					each topic in item.topics
+						li.direction__chip= topic
+
+include _apply-request.pug

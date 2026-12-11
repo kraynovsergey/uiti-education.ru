@@ -1,0 +1,17 @@
+node_modules
+build
+.vite-temp
+public/img
+public/fonts
+package-lock.json
+*.min.js
+*.min.css
+*.woff
+*.woff2
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.ico

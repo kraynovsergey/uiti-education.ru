@@ -1,0 +1,71 @@
+@use '../base/helpers' as *;
+
+.pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: rem(8);
+	align-items: center;
+
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: rem(48);
+		height: rem(48);
+		padding: 0;
+
+		color: rgb(var(--color-primary-700));
+		font-weight: 600;
+		font-size: rem(18);
+		font-family: var(--font-family-display);
+		line-height: 1.1;
+
+		background-color: rgb(var(--color-bg));
+		border: 0;
+		border-radius: var(--radius-pill);
+
+		transition: background-color var(--transition), color var(--transition);
+
+		@include hover {
+			background-color: rgb(var(--color-primary-100));
+		}
+
+		@include focus-ring;
+
+		&.is-active {
+			color: rgb(var(--color-white));
+
+			background-color: rgb(var(--color-primary-700));
+
+			@include hover {
+				background-color: rgb(var(--color-primary-900));
+			}
+		}
+	}
+
+	&__arrow {
+		width: rem(18);
+		height: rem(18);
+	}
+
+	&__arrow--prev {
+		transform: rotate(90deg);
+	}
+
+	&__arrow--next {
+		transform: rotate(-90deg);
+	}
+
+	&__ellipsis {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: rem(24);
+
+		color: rgb(var(--color-primary-700));
+		font-weight: 600;
+		font-size: rem(18);
+		font-family: var(--font-family-display);
+		line-height: 1.1;
+	}
+}

@@ -1,0 +1,54 @@
+//
+	Демо: выбор пишется в localStorage «uiti-cookies» — { necessary, analytics, marketing }.
+	На WordPress замените сохранение на свою куку. Классы и разметку не правьте.
+	Ссылка «Политика cookies» в подвале и кнопка «Настроить» открывают это окно.
+
+aside.cookies.js-cookies
+	span.cookies__blob(aria-hidden='true')
+	.cookies__top
+		span.cookies__badge(aria-hidden='true')
+			+icon('icon-cookie')
+		p.cookies__title Мы используем cookies
+	p.cookies__text Чтобы сайт работал удобнее, а мы понимали, какие разделы вам интересны. Вы можете согласиться со всеми файлами или выбрать нужные.
+	.cookies__actions
+		button.cookies__accept.btn.btn--m.js-cookies-accept(type='button') Принять все
+		button.cookies__settings.btn.btn--m.btn--outline.js-cookies-open(type='button') Настроить
+	a.cookies__more(href='#', target='_blank', rel='noopener noreferrer') Подробнее — в политике использования cookies
+
+dialog#cookies-settings.dialog.cookies-dialog.js-cookies-dialog(aria-labelledby='cookies-settings-title')
+	span.dialog__blob(aria-hidden='true')
+	span.dialog__grabber(aria-hidden='true')
+	button.dialog__close.btn-reset.js-cookies-close(type='button', aria-label='Закрыть')
+		+icon('icon-close')
+	.cookies-dialog__sheet
+		.cookies-dialog__head
+			h2#cookies-settings-title.dialog__title Настройки cookies
+			p.dialog__text Выберите, какие файлы можно использовать. Изменить выбор можно в любой момент — ссылка есть в подвале сайта.
+		.cookies-dialog__list
+			.cookies-dialog__row
+				.cookies-dialog__copy
+					p.cookies-dialog__name Необходимые
+					p.cookies-dialog__note Нужны для работы сайта: формы заявок, вход в личный кабинет. Отключить нельзя.
+				label.toggle
+					input.toggle__input(type='checkbox', name='necessary', checked='', disabled='')
+					span.toggle__track
+						span.toggle__knob
+			.cookies-dialog__row
+				.cookies-dialog__copy
+					p.cookies-dialog__name Аналитические
+					p.cookies-dialog__note Помогают понять, какие страницы полезны, и сделать сайт удобнее.
+				label.toggle
+					input.toggle__input.js-cookies-analytics(type='checkbox', name='analytics', checked='')
+					span.toggle__track
+						span.toggle__knob
+			.cookies-dialog__row
+				.cookies-dialog__copy
+					p.cookies-dialog__name Маркетинговые
+					p.cookies-dialog__note Позволяют показывать объявления о наборе тем, кому это интересно.
+				label.toggle
+					input.toggle__input.js-cookies-marketing(type='checkbox', name='marketing')
+					span.toggle__track
+						span.toggle__knob
+		.cookies-dialog__actions
+			button.btn.js-cookies-save(type='button') Сохранить выбор
+			button.btn.btn--outline.js-cookies-accept(type='button') Принять все

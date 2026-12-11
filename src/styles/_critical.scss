@@ -1,0 +1,15 @@
+// Одинаковый набор для всех страниц: сброс, токены и общая оболочка.
+// Стили конкретных секций остаются в основном CSS.
+
+@use 'normalize.css/normalize';
+
+@use 'base/normalize-custom';
+@use 'base/globals';
+@use 'base/custom';
+@use 'components/icon';
+@use 'layout/header';
+@use 'layout/main';
+@use 'layout/section';
+@use 'layout/footer';
+@use 'layout/mobile-nav';
+@use 'blocks/cookies';

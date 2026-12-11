@@ -1,0 +1,169 @@
+//- Адреса разделов появятся вместе со страницами. Внешние и контактные ссылки уже рабочие.
+-
+  const headerPhone = { text: '+7 (918) 826-90-44', href: 'tel:+79188269044' }
+  const headerEmail = { text: 'info@uiti-education.ru', href: 'mailto:info@uiti-education.ru' }
+  const headerAddress = { text: 'г.\u00A0Владикавказ, ул.\u00A0Тельмана, д.\u00A02', href: 'kontakty.html' }
+  const headerSecondary = [
+    { text: 'Галерея', href: 'galereya.html' },
+    { text: 'Новости', href: 'novosti.html' },
+    { text: 'Контакты', href: 'kontakty.html' },
+    { text: 'Минобрнауки России', href: '#' }
+  ]
+  const headerPrimary = [
+    { text: 'Сведения об образовательной организации', href: 'svedeniya.html' },
+    { text: 'Направления обучения', href: 'napravleniya.html' },
+    { text: 'Родителям', href: 'roditelyam.html' },
+    { text: 'Студенту', href: 'studentu.html' },
+    { text: 'Курсы', href: '#' }
+  ]
+  const headerApplicants = [
+    {
+      title: 'Абитуриенту',
+      mobileTitle: 'Абитуриенту — главная',
+      text: 'Шаги поступления, документы, сроки, оплата',
+      href: 'abiturientu.html'
+    },
+    { title: 'Приём 2027/2028', text: 'Правила приёма, места, списки и приказы', href: 'priem.html' },
+    { title: 'Как подать документы', text: 'Через Госуслуги или лично', href: 'kak-podat-dokumenty.html' },
+    { title: 'Направления обучения', text: 'Туризм и Системный анализ и управление', href: 'napravleniya.html' }
+  ]
+  const logoSrc = currentEnv === 'prod' ? 'img/header/logo.svg' : '/src/assets/images/header/logo.svg'
+
+header.header.js-header
+  .container.header__inner
+    .header__top
+      ul.header__contacts
+        li
+          a.header__contact(href=headerPhone.href)
+            +icon('icon-phone')
+            span.nums= headerPhone.text
+        li
+          a.header__contact(href=headerAddress.href)
+            +icon('icon-map-pin')
+            span= headerAddress.text
+        li
+          a.header__contact(href=headerEmail.href)
+            +icon('icon-envelope')
+            span= headerEmail.text
+      .header__tools
+        button.header__tool.js-vision(type='button', aria-label='Версия для слабовидящих')
+          +icon('icon-eye')
+        a.header__tool(href='poisk.html', aria-label='Поиск')
+          +icon('icon-search')
+
+    a.header__logo(href='index.html', aria-label=projectTitle)
+      img(
+        src=logoSrc,
+        width='200',
+        height='160',
+        alt=''
+      )
+
+    .header__body
+      .header__row
+        nav.header__nav(aria-label='Разделы сайта')
+          ul.header__nav-list
+            each item in headerSecondary
+              li
+                a.header__nav-link(
+                  href=item.href,
+                  target=item.external ? '_blank' : false,
+                  rel=item.external ? 'noopener noreferrer' : false
+                )= item.text
+        .header__accounts
+          a.header__apply(href='#') Подать документы
+          a.header__account(href='#')
+            +icon('icon-student')
+            span Личный кабинет
+            span.sr-only студента
+          a.header__account(href='#')
+            +icon('icon-desktop')
+            span Личный кабинет
+            span.sr-only сотрудника
+
+      .header__row
+        nav.header__nav.header__nav--primary(aria-label='Основная навигация')
+          ul.header__nav-list
+            each item in headerPrimary.slice(0, 2)
+              li
+                a.header__nav-link(href=item.href)= item.text
+            li.header__drop-item.js-header-drop
+              button.header__drop.js-header-drop-button(
+                type='button',
+                aria-expanded='false',
+                aria-controls='header-applicants',
+                aria-haspopup='true'
+              )
+                span.header__drop-label Абитуриенту
+              .header__dropdown(id='header-applicants')
+                ul.header__dropdown-list
+                  each item in headerApplicants
+                    li
+                      a.header__dropdown-link(href=item.href)
+                        span.header__dropdown-title= item.title
+                        span.header__dropdown-text= item.text
+            each item in headerPrimary.slice(2)
+              li
+                a.header__nav-link(href=item.href)= item.text
+
+    .header__actions
+      a.header__call(href=headerPhone.href, aria-label=`Позвонить: ${headerPhone.text}`)
+        +icon('icon-phone')
+      button.header__burger.js-header-burger(
+        type='button',
+        aria-expanded='false',
+        aria-controls='mobile-nav',
+        aria-label='Открыть меню'
+      )
+        +icon('icon-burger')
+
+#mobile-nav.mobile-nav.js-mobile-nav(hidden)
+  nav.mobile-nav__panel(aria-label='Меню')
+    ul.mobile-nav__list
+      li
+        button.mobile-nav__link.mobile-nav__link--toggle.js-mobile-nav-toggle(type='button', aria-expanded='false', aria-controls='mobile-nav-sveden')
+          span.mobile-nav__label= headerPrimary[0].text
+          span.mobile-nav__chevron.mobile-nav__chevron--toggle(aria-hidden='true')
+            +icon('icon-chevron')
+        ul#mobile-nav-sveden.mobile-nav__sub(hidden)
+          each item in svedenPages
+            li
+              a.mobile-nav__sublink(href=item.href)= item.nav
+      li
+        a.mobile-nav__link(href=headerPrimary[1].href)
+          span.mobile-nav__label= headerPrimary[1].text
+      li
+        button.mobile-nav__link.mobile-nav__link--toggle.js-mobile-nav-toggle(
+          type='button',
+          aria-expanded='false',
+          aria-controls='mobile-nav-applicants'
+        )
+          span.mobile-nav__label Абитуриенту
+          span.mobile-nav__chevron.mobile-nav__chevron--toggle(aria-hidden='true')
+            +icon('icon-chevron')
+        ul#mobile-nav-applicants.mobile-nav__sub(hidden)
+          each item in headerApplicants.slice(0, 3)
+            li
+              a.mobile-nav__sublink(href=item.href)= item.mobileTitle || item.title
+      each item in headerPrimary.slice(2)
+        li
+          a.mobile-nav__link(href=item.href)
+            span.mobile-nav__label= item.text
+
+    ul.mobile-nav__secondary
+      each item in headerSecondary
+        li
+          a.mobile-nav__secondary-link(
+            href=item.href,
+            target=item.external ? '_blank' : false,
+            rel=item.external ? 'noopener noreferrer' : false
+          )= item.text
+
+    .mobile-nav__actions
+      a.mobile-nav__apply(href='#') Подать документы
+      a.mobile-nav__account(href='#') Личный кабинет
+
+    .mobile-nav__contacts
+      a.mobile-nav__phone.nums(href=headerPhone.href)= headerPhone.text
+      a.mobile-nav__mail(href=headerEmail.href)= headerEmail.text
+      button.mobile-nav__vision.js-vision(type='button') Версия для слабовидящих

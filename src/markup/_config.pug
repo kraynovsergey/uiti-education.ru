@@ -1,0 +1,14 @@
+//- buildEnv приходит из Vite-плагина (dev | prod)
+- const currentEnv = typeof buildEnv !== 'undefined' ? buildEnv : 'dev'
+
+- let baseUrl = '/'
+- let siteUrl = 'http://localhost:3000'
+
+- const projectTitle = 'УИТИ'
+- const projectDescription = 'Университет информационных технологий и инноваций'
+- const ogImage = 'img/og.png'
+
+- const themeColor = '#702963'
+
+- if (currentEnv === 'prod')
+	- siteUrl = 'https://uiti-education.yar.krayser.ru'

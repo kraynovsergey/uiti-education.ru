@@ -1,0 +1,22 @@
+// Артборды Figma: 1920 и 375. fluid() интерполирует между ними.
+$maxViewportWidth: 1920;
+$minViewportWidth: 375;
+
+$desktop: 1920.98;
+$laptop: 1470.98;
+$tablet-13: 1366.98;
+$tablet-11: 1180.98;
+$tablet: 1024.98;
+$mobile: 820.98;
+$mobile-s: 576.98;
+$screen-sizes: (
+	lg: $laptop,
+	md-13: $tablet-13,
+	md-11: $tablet-11,
+	md: $tablet,
+	sm: $mobile,
+	xs: $mobile-s,
+);
+
+$container-width: 1100;
+$gap: 40;

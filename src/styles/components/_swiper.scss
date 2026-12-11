@@ -1,0 +1,23 @@
+@use '../base/helpers' as *;
+
+.swiper {
+	&--marquee {
+		& .swiper-wrapper {
+			transition-timing-function: linear;
+		}
+	}
+
+	&__navs {
+		
+	}
+
+	&__nav {
+		
+	}
+
+	&-slide {
+		&--equal-height {
+			height: auto;
+		}
+	}
+}

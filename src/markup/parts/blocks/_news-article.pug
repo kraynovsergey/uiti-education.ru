@@ -1,0 +1,81 @@
+-
+	const articleMore = [
+		{
+			tag: 'События',
+			date: '2026-10-15',
+			dateLabel: '15 окт 2026',
+			title: 'Старт приёма на бакалавриат 2027/2028',
+			text: 'Два направления: «Туризм» и «Системный анализ и управление». Документы — лично или через Госуслуги.',
+			image: 'cover-1',
+			alt: 'Студенты обсуждают задание за ноутбуками'
+		},
+		{
+			tag: 'Патриотическое воспитание',
+			date: '2026-09-24',
+			dateLabel: '24 сен 2026',
+			title: 'Лаборатория цифровых решений готова к занятиям',
+			text: 'Компьютеры с профессиональным ПО и интерактивная доска — всё готово к занятиям.',
+			image: 'cover-1',
+			alt: 'Студенты работают за компьютерами'
+		},
+		{
+			tag: 'Безопасность',
+			date: '2026-09-23',
+			dateLabel: '23 сен 2026',
+			title: 'Подключили электронную библиотеку IPR СМАРТ',
+			text: 'Доступ к учебникам и научным журналам — прямо из личного кабинета.',
+			image: 'cover-2',
+			alt: 'Студенты в компьютерном классе'
+		}
+	]
+
+article.news-article(itemscope='', itemtype='https://schema.org/NewsArticle')
+	link(itemprop='mainEntityOfPage', href=pageLink)
+	meta(itemprop='inLanguage', content='ru')
+	.news-article__publisher(itemprop='publisher', itemscope='', itemtype='https://schema.org/Organization')
+		meta(itemprop='name', content='Университет информационных технологий и инноваций')
+	.container.news-article__column
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Новости', href: 'novosti.html' }, { text: 'День открытых дверей', href: pageLink, current: true }])
+		p.news-article__meta
+			span.tag(itemprop='articleSection') События
+			time(datetime='2026-10-14', itemprop='datePublished') 14 октября 2026
+		h1.news-article__title(itemprop='headline') День открытых дверей: погружение в мир профессий!
+		p.news-article__lead(itemprop='description') Школьники и их родители познакомились с университетом, программой бакалавриата и условиями поступления.
+		+picture('img/news/article-cover@1x.jpg', 'news-article__cover picture picture--cover')(width='1680', height='520', alt='Школьники и студенты на дне открытых дверей', itemprop='image', loading='eager')
+		//- Текст из визуального редактора: без классов, оформление на тегах.
+		.news-article__content(itemprop='articleBody')
+			p Гостям рассказали о направлениях «Туризм» и «Системный анализ и управление» и практике в организациях Владикавказа.
+			h2 Мастер-классы
+			p Лаборатория цифровых решений — компьютеры с профессиональным ПО и интерактивная доска.
+			blockquote Главное в подготовке — сочетание теории и практики, современные технологии обучения и всестороннее развитие студентов.
+			p Следите за новостями — расскажем о следующем дне открытых дверей. Вопросы о поступлении: #[a(href='tel:+79188269044') +7 (918) 826-90-44].
+		.news-article__share
+			p.news-article__share-label Поделиться:
+			ul.news-article__socials
+				li
+					a.news-article__social(href='#', target='_blank', rel='noopener noreferrer', aria-label='Макс')
+						+icon('icon-max')
+				li
+					a.news-article__social(href='#', target='_blank', rel='noopener noreferrer', aria-label='Telegram')
+						+icon('icon-telegram')
+				li
+					a.news-article__social(href='#', target='_blank', rel='noopener noreferrer', aria-label='ВКонтакте')
+						+icon('icon-vk')
+
+section.news-more
+	.container
+		h2.news-more__title Другие новости
+		ul.news-more__list
+			each item in articleMore
+				li
+					article.news-card
+						+picture('img/news/' + item.image + '@1x.jpg', 'news-card__photo picture picture--cover')(width='531', height='300', alt=item.alt)
+						.news-card__body
+							p.news-card__meta
+								span.tag= item.tag
+								time.news-card__date(datetime=item.date)= item.dateLabel
+							h2.news-card__title= item.title
+							p.news-card__text= item.text
+							a.news-card__more(href='novost.html')
+								span Подробнее
+								+icon('icon-arrow-circle')

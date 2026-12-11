@@ -1,0 +1,10 @@
+@use '../base/helpers' as *;
+
+.icon {
+	display: block;
+	flex-shrink: 0;
+	width: rem(24);
+	height: rem(24);
+
+	color: currentColor;
+}

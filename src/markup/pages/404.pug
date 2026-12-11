@@ -1,0 +1,9 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Страница не найдена'
+	- const pageDescription = 'Такой страницы нет. Найдите нужное через поиск или вернитесь на главную.'
+	- const pageLink = '404.html'
+
+block main
+	include ../parts/blocks/_not-found.pug

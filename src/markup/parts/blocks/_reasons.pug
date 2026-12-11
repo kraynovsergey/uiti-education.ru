@@ -1,0 +1,24 @@
+-
+  const reasons = [
+    { icon: 'icon-compass', title: 'Яркая студенческая жизнь', text: 'Мероприятия, секции, конкурсы и форумы — скучать будет некогда.' },
+    { icon: 'icon-card', title: 'Удобная оплата', text: 'Оплата по договору, налоговый вычет 13% и образовательный кредит под 3%.', drop: true },
+    { icon: 'icon-suitcase', title: 'Практика в организациях', text: 'Учебная, производственная и преддипломная практика в организациях Владикавказа.' },
+    { icon: 'icon-stack', title: 'Диплом бакалавра', text: 'Высшее образование по лицензированным программам — 4 года очного обучения.' },
+    { icon: 'icon-users', title: 'Цифровая среда', text: 'Личный кабинет, онлайн-консультации и электронная библиотека IPR СМАРТ.', drop: true },
+    { icon: 'icon-trend', title: 'Востребованные направления', text: 'Системный анализ и туризм — профессии, которые нужны бизнесу и региону.' }
+  ]
+
+section.section.reasons
+  .container.reasons__inner
+    .reasons__head
+      h2.reasons__title 6 причин поступить к нам
+      p.reasons__lead Мы создаем все условия для комфортного обучения, профессионального роста и успешного старта карьеры.
+    .reasons__board
+      ul.reasons__list
+        each item in reasons
+          li(class=item.drop ? 'reasons__item reasons__item--drop' : 'reasons__item')
+            span.reasons__icon(aria-hidden='true')
+              +icon(item.icon)
+            .reasons__copy
+              h3.reasons__name= item.title
+              p.reasons__text= item.text

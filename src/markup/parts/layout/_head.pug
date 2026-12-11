@@ -1,0 +1,53 @@
+- const siteTitle = pageTitle ? `${pageTitle}` : projectTitle
+- const siteDescription = pageDescription ? pageDescription : projectDescription
+- const shareTitle = pageTitle ? `${pageTitle} — ${projectTitle}` : projectTitle
+- const canonicalUrl = `${siteUrl}${baseUrl}${pageLink}`
+- const shareImage = `${siteUrl}${baseUrl}${ogImage}`
+
+meta(charset='utf-8')
+base(href=baseUrl)
+meta(name='viewport', content='width=device-width, initial-scale=1, viewport-fit=cover')
+
+title #{ siteTitle }
+meta(name='description', content=siteDescription)
+
+script document.documentElement.classList.remove('no-js')
+
+//Критические стили
+style
+	:critical-css
+
+//Шрифты
+- const fontFile = name => (currentEnv === 'prod' ? 'fonts/' : '/src/assets/fonts/') + name
+
+link(rel='preload', as='font', href=fontFile('exo-2-cyrillic-wght-normal.woff2'), type='font/woff2', crossorigin='anonymous')
+link(rel='preload', as='font', href=fontFile('exo-2-latin-wght-normal.woff2'), type='font/woff2', crossorigin='anonymous')
+link(rel='preload', as='font', href=fontFile('nunito-cyrillic-wght-normal.woff2'), type='font/woff2', crossorigin='anonymous')
+
+//Стилизация интерфейса устройства пользователя
+meta(name='theme-color', content=themeColor)
+meta(name='apple-mobile-web-app-status-bar-style', content='default')
+
+//Иконки
+link(rel='icon', href='img/favicon.ico', sizes='any')
+link(rel='icon', href='img/favicon.svg', type='image/svg+xml')
+link(rel='apple-touch-icon', href='img/apple-touch-icon.png')
+link(rel='manifest', href='manifest.json')
+
+//Мета
+link(rel='canonical', href=canonicalUrl)
+meta(name='application-name', content=projectTitle)
+meta(name='apple-mobile-web-app-title', content=projectTitle)
+meta(property='og:title', content=shareTitle)
+meta(property='og:locale', content='ru_RU')
+meta(property='og:description', content=siteDescription)
+meta(property='og:url', content=canonicalUrl)
+meta(property='og:site_name', content=projectTitle)
+meta(property='og:type', content='website')
+meta(property='og:image', content=shareImage)
+meta(property='og:image:width', content='1200')
+meta(property='og:image:height', content='630')
+meta(name='twitter:card', content='summary_large_image')
+meta(name='twitter:title', content=shareTitle)
+meta(name='twitter:description', content=siteDescription)
+meta(name='twitter:image', content=shareImage)

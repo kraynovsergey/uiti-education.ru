@@ -1,0 +1,19 @@
+section.not-found
+	.not-found__decor(aria-hidden='true')
+		span.not-found__blob.not-found__blob--left
+		span.not-found__blob.not-found__blob--right
+		img.not-found__wave(src='img/not-found/wave.svg', alt='', width='2008', height='68')
+	.container.not-found__content
+		p.not-found__code.nums 404
+		h1.not-found__title Такой страницы нет
+		p.not-found__text Возможно, ссылка устарела или в адресе опечатка. Попробуйте найти нужное через поиск или вернитесь на главную.
+		//- Форма статичная: выдачу результатов подключает бэкенд.
+		form.not-found__search.search-form(action='poisk-rezultaty.html', method='get', role='search')
+			label.search-form__label
+				span.sr-only Поиск по сайту
+				input.search-form__input(type='search', name='q', placeholder='Поиск по сайту', autocomplete='off')
+			button.search-form__submit.btn-reset(type='submit', aria-label='Найти')
+				+icon('icon-search-line')
+		.not-found__actions
+			+btn('На главную', 'index.html')
+			+btn('Направления обучения', 'napravleniya.html')(class='btn--outline')

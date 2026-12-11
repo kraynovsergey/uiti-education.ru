@@ -1,0 +1,125 @@
+@use '../base/helpers' as *;
+
+.faq {
+	padding-block: rem(80);
+
+	@include mobile {
+		padding-block: rem(48);
+	}
+
+	> .container {
+		display: flex;
+		flex-direction: column;
+		gap: rem(60);
+		align-items: center;
+
+		@include mobile {
+			gap: rem(24);
+		}
+	}
+
+	&__title {
+		width: 100%;
+		margin: 0;
+
+		color: rgb(var(--color-primary-700));
+		font-weight: 700;
+		font-size: fluid(40, 28);
+		font-family: var(--font-family-display);
+		line-height: 1;
+		text-align: center;
+
+		@include mobile {
+			line-height: 1.1;
+		}
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: rem(16);
+		width: min(100%, #{rem(1200)});
+
+		@include mobile {
+			gap: rem(24);
+			width: 100%;
+		}
+	}
+
+	&__item {
+		background-color: rgb(var(--color-white));
+		border: rem(1) solid rgba(223, 195, 220, 0.4);
+		border-radius: rem(20);
+	}
+
+	&__summary {
+		position: relative;
+
+		display: flex;
+		align-items: flex-start;
+		min-height: rem(72);
+		padding: rem(20) rem(72) rem(20) rem(20);
+
+		color: rgb(var(--color-text));
+		font-weight: 500;
+		font-size: fluid(24, 16);
+		font-family: var(--font-family-text);
+		line-height: 1.1;
+
+		list-style: none;
+
+		cursor: pointer;
+
+		&::-webkit-details-marker,
+		&::marker {
+			display: none;
+		}
+
+		@include focus-ring;
+	}
+
+	&__question {
+		flex: 1;
+	}
+
+	&__caret {
+		position: absolute;
+		top: rem(20);
+		right: rem(20);
+
+		display: flex;
+		padding: rem(4);
+
+		color: rgb(var(--color-primary-700));
+
+		transition: transform var(--transition);
+
+		.icon {
+			width: rem(24);
+			height: rem(24);
+		}
+	}
+
+	&__item[open] &__summary {
+		min-height: 0;
+	}
+
+	&__item[open] &__caret {
+		transform: rotate(180deg);
+	}
+
+	&__answer {
+		margin: 0;
+		padding: 0 rem(72) rem(20) rem(20);
+
+		color: rgb(var(--color-text));
+		font-size: rem(18);
+		font-family: var(--font-family-text);
+		line-height: 1.5;
+
+		@include mobile {
+			font-size: rem(14);
+			line-height: 1.4;
+		}
+	}
+}

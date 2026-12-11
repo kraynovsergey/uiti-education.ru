@@ -1,0 +1,65 @@
+-
+	const questionTopics = [
+		{ value: 'admission', label: 'Поступление и документы' },
+		{ value: 'study', label: 'Обучение' },
+		{ value: 'practice', label: 'Практика' },
+		{ value: 'other', label: 'Другое' }
+	]
+
+dialog#question-request.dialog.question-dialog(aria-labelledby='question-request-title')
+	span.dialog__blob(aria-hidden='true')
+	span.dialog__grabber(aria-hidden='true')
+	button.dialog__close.btn-reset(type='submit', form='question-request-close', aria-label='Закрыть')
+		+icon('icon-close')
+	form#question-request-close.dialog__sheet(method='dialog')
+	//
+		Демо для вёрстки: атрибуты data-demo и data-demo-dialog.
+		На WordPress снимите data-demo — тогда форма отправится вашим обработчиком.
+		После успешной отправки закройте это окно (dialog.close()) и откройте:
+		document.getElementById('apply-success').showModal()
+		Имя из поля name подставьте в [data-demo-name]: «, Анна» или пустая строка, если имени нет.
+		Поля: name, contact (телефон или email), topic (необязательно: admission, study, practice, other), question (до 1000 символов), consent.
+		Закрытие обоих окон уже есть: крестик, Escape и клик по затемнению. У «Заявка отправлена» ещё кнопка «Хорошо».
+	form#question-request-form.dialog__sheet(action='#', method='post', data-demo='', data-demo-dialog='apply-success')
+		.apply-dialog__head
+			h2#question-request-title.dialog__title Задать вопрос
+			p.dialog__text Ответим на почту или перезвоним в рабочее время — с 9:00 до 17:00.
+		.apply-dialog__body
+			.apply-dialog__row
+				label.field
+					span.field__label Имя *
+					input.field__control(type='text', name='name', placeholder='Как к вам обращаться', autocomplete='name', required)
+				label.field
+					span.field__label Телефон или email *
+					input.field__control(type='text', name='contact', placeholder='Куда ответить', autocomplete='email', required)
+			.apply-dialog__program.js-question-topic
+				span.apply-dialog__caption Тема
+				select.apply-dialog__native(name='topic', tabindex='-1')
+					option(value='', disabled, selected) Выберите тему
+					each item in questionTopics
+						option(value=item.value)= item.label
+				button.apply-dialog__toggle.btn-reset(type='button', aria-expanded='false', aria-controls='question-topic-list', aria-haspopup='listbox')
+					span.apply-dialog__value.js-question-topic-value Выберите тему
+					span.apply-dialog__chevron(aria-hidden='true')
+						+icon('icon-chevron')
+				ul#question-topic-list.apply-dialog__menu(role='listbox', aria-label='Тема')
+					each item in questionTopics
+						li
+							button.apply-dialog__option(type='button', role='option', data-value=item.value, aria-selected='false')
+								span.apply-dialog__option-label= item.label
+								span.apply-dialog__check(aria-hidden='true')
+									+icon('icon-check')
+			label.field.question-dialog__message
+				span.field__label Вопрос *
+				textarea.field__control(name='question', placeholder='Ваш вопрос', maxlength='1000', required)
+				span.question-dialog__counter
+					span.js-question-count 0
+					|  / 1000
+			label.checkbox
+				input.checkbox__input(type='checkbox', name='consent', required)
+				span.checkbox__box(aria-hidden='true')
+				span.checkbox__label
+					| Я соглашаюсь с 
+					a.apply-dialog__policy(href='#', target='_blank', rel='noopener noreferrer') политикой обработки персональных данных
+			button.btn.btn--block(type='submit')
+				span.btn__text Отправить вопрос

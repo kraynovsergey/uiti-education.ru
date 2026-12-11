@@ -1,0 +1,45 @@
+-
+  const heroBlob = currentEnv === 'prod' ? 'img/hero/blob-primary.svg' : '/src/assets/images/hero/blob-primary.svg'
+  const heroBlobMuted = currentEnv === 'prod' ? 'img/hero/blob-muted.svg' : '/src/assets/images/hero/blob-muted.svg'
+  const heroShape = currentEnv === 'prod' ? 'img/hero/shape.svg' : '/src/assets/images/hero/shape.svg'
+  const heroTicker = [
+    '2 направления бакалавриата',
+    'Очная форма · 4 года',
+    'Приём на 2027/2028 учебный год',
+    'Поступление по ЕГЭ или внутренним испытаниям',
+    'Электронная библиотека IPR СМАРТ'
+  ]
+
+section.hero
+  .hero__body
+    .hero__scene(aria-hidden='true')
+      img.hero__blob.hero__blob--primary(src=heroBlob, alt='', width='1416', height='1122')
+      img.hero__blob.hero__blob--muted(src=heroBlobMuted, alt='', width='1132', height='992')
+      span.hero__decor
+      img.hero__shape(src=heroShape, alt='', width='375', height='518')
+    .container
+      .hero__row
+        .hero__copy
+          h1.hero__title
+            | Построй свое
+            = ' '
+            span.hero__accent
+              | будущее
+              span.hero__glow(aria-hidden='true')
+            = ' '
+            | вместе с нами
+          p.hero__lead Бакалавриат во Владикавказе: «Системный анализ и управление» и «Туризм».
+          .hero__actions
+            a.hero__btn.hero__btn--light(href='napravleniya.html') Смотреть направления
+            a.hero__btn.hero__btn--ghost(href='#') Как поступить
+        .hero__photos
+          +picture('img/hero/classroom@1x.jpg', 'hero__photo hero__photo--back picture picture--cover')(width='500', height='479', alt='', loading='eager')
+          +picture('img/hero/students@1x.jpg', 'hero__photo hero__photo--front picture picture--cover')(width='500', height='479', alt='Студенты работают за ноутбуками', loading='eager')
+  .marquee
+    .marquee__track
+      ul.marquee__list
+        each item in heroTicker
+          li.marquee__item= item
+      ul.marquee__list(aria-hidden='true')
+        each item in heroTicker
+          li.marquee__item= item

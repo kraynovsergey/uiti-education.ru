@@ -1,0 +1,39 @@
+@use '../base/helpers' as *;
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: rem(48);
+	padding: rem(12) rem(22);
+
+	color: rgb(var(--color-text-2));
+	font-weight: 400;
+	font-size: rem(16);
+	font-family: var(--font-family-display);
+	line-height: 1.4;
+
+	background-color: rgb(var(--color-white));
+	border: 1px solid rgb(var(--color-line));
+	border-radius: var(--radius-pill);
+
+	transition:
+		background-color var(--transition),
+		border-color var(--transition),
+		color var(--transition);
+
+	@include hover {
+		color: rgb(var(--color-primary-700));
+
+		background-color: rgb(var(--color-primary-100));
+		border-color: rgb(var(--color-primary-200));
+	}
+
+	@include focus-ring;
+
+	&.is-active {
+		color: rgb(var(--color-white));
+
+		background-color: rgb(var(--color-primary-700));
+		border-color: transparent;
+	}
+}

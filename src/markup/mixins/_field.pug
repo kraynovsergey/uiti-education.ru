@@ -1,0 +1,19 @@
+//- +field('Имя') или +field('Имя', 'email')(class='field--purple')
+//- блок — подсказка .field__note
+mixin field(placeholder, type = 'text', name = '')
+	label.field&attributes(attributes)
+		input.field__control(type=type, name=name, placeholder=placeholder)
+		block
+
+mixin field-select(placeholder, name = '')
+	label.field&attributes(attributes)
+		span.field__select
+			select.field__control(name=name)
+				option(value='', disabled, selected)= placeholder
+				block
+			+icon('icon-chevron')
+
+mixin field-textarea(placeholder, name = '')
+	label.field&attributes(attributes)
+		textarea.field__control(name=name, placeholder=placeholder)
+		block

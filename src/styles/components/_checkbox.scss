@@ -1,0 +1,67 @@
+@use '../base/helpers' as *;
+
+.checkbox {
+	position: relative;
+
+	display: flex;
+	gap: rem(12);
+	align-items: flex-start;
+
+	cursor: pointer;
+
+	&__input {
+		@include sr-only;
+	}
+
+	&__box {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: rem(22);
+		height: rem(22);
+
+		background-color: rgb(var(--color-white));
+		border: rem(1.5) solid rgb(var(--color-muted));
+		border-radius: var(--radius-check);
+
+		&::after {
+			width: rem(10);
+			height: rem(6);
+			margin-top: rem(-2);
+
+			border-bottom: rem(2) solid rgb(var(--color-white));
+			border-left: rem(2) solid rgb(var(--color-white));
+			transform: rotate(-45deg);
+			opacity: 0;
+
+			content: '';
+		}
+	}
+
+	&__label {
+		color: rgb(var(--color-text-2));
+		font-weight: 400;
+		font-size: rem(16);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+	}
+
+	&__input:checked + &__box {
+		background-color: rgb(var(--color-primary-700));
+		border-color: rgb(var(--color-primary-700));
+
+		&::after {
+			opacity: 1;
+		}
+	}
+
+	&__input:focus-visible + &__box {
+		outline: rem(2) solid rgb(var(--color-primary-700));
+		outline-offset: rem(3);
+	}
+
+	&.is-invalid &__box {
+		border-color: rgb(var(--color-error));
+	}
+}

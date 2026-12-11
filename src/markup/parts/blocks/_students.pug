@@ -1,0 +1,183 @@
+-
+	const studentLinks = [
+		{
+			icon: 'icon-calendar',
+			title: 'Образовательный кредит',
+			text: 'Оплата обучения с господдержкой'
+		},
+		{
+			icon: 'icon-book',
+			title: 'Электронная библиотека',
+			text: 'IPR СМАРТ: учебники и журналы'
+		},
+		{
+			icon: 'icon-user',
+			title: 'Личный кабинет',
+			text: 'Оценки, задания и документы'
+		},
+		{
+			icon: 'icon-briefcase',
+			title: 'Практика и стажировки',
+			text: 'Места практики и вакансии'
+		},
+		{
+			icon: 'icon-doc',
+			title: 'Документы университета',
+			text: 'Положения и правила для студентов'
+		},
+		{
+			icon: 'icon-award',
+			title: 'Студенческий совет',
+			text: 'Инициативы и мероприятия'
+		}
+	]
+	const studentCabinet = [
+		{
+			icon: 'icon-calendar',
+			title: 'Оценки и задания',
+			text: 'Успеваемость и задания по дисциплинам'
+		},
+		{
+			icon: 'icon-book',
+			title: 'Учебные материалы',
+			text: 'Методички, лекции и записи консультаций'
+		},
+		{
+			icon: 'icon-user',
+			title: 'Консультации преподавателей',
+			text: 'Вопросы по учёбе — онлайн'
+		}
+	]
+	const studentNews = [
+		{
+			tag: 'События',
+			date: '2026-09-04',
+			dateLabel: '4 сен 2026',
+			title: 'Начало учебного года',
+			text: 'Учебные материалы и консультации — в личном кабинете студента.',
+			image: 'cover-1',
+			alt: 'Студенты обсуждают задание за ноутбуками'
+		},
+		{
+			tag: 'Безопасность',
+			date: '2026-09-23',
+			dateLabel: '23 сен 2026',
+			title: 'Подключили электронную библиотеку IPR СМАРТ',
+			text: 'Доступ к учебникам и научным журналам — прямо из личного кабинета.',
+			image: 'cover-2',
+			alt: 'Занятие в компьютерном классе'
+		},
+		{
+			tag: 'События',
+			date: '2026-10-14',
+			dateLabel: '14 окт 2026',
+			title: 'День открытых дверей: погружение в мир профессий!',
+			text: 'Школьники и родители познакомились с университетом и программой бакалавриата.',
+			image: 'article-cover',
+			alt: 'Студенты работают за ноутбуками в аудитории'
+		}
+	]
+	const studentLife = [
+		{
+			title: 'Студсовет',
+			text: 'Организует мероприятия и решает вопросы студентов вместе с администрацией университета.',
+			image: 'cover-2',
+			alt: 'Студенты работают в компьютерном классе'
+		},
+		{
+			title: 'Спорт',
+			text: 'Гимнастический зал и занятия по физической культуре.',
+			image: 'cover-1',
+			alt: 'Студенты за ноутбуками в аудитории'
+		},
+		{
+			title: 'Культура и творчество',
+			text: 'Культурно-массовые мероприятия по плану воспитательной работы.',
+			image: 'article-cover',
+			alt: 'Занятие в аудитории университета'
+		}
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Студенту', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Студенту
+			p.directions-banner__lead Учебные материалы, практика, студенческая жизнь и всё, что нужно для учёбы — в одном месте.
+
+section.section.students-links
+	.container
+		ul.students-tiles
+			each item in studentLinks
+				li
+					a.students-tile(href='#')
+						span.students-tile__icon(aria-hidden='true')
+							+icon(item.icon)
+						span.students-tile__copy
+							span.students-tile__title= item.title
+							span.students-tile__text= item.text
+						+icon('icon-arrow-right')(class='students-tile__arrow')
+
+section.section.students-study
+	.container
+		.students-head
+			h2.students-head__title Всё для учёбы — в личном кабинете
+			p.students-head__lead Расписание, оценки, задания и учебные материалы доступны после входа в личный кабинет студента.
+		ul.students-tiles
+			each item in studentCabinet
+				li
+					a.students-tile(href='#')
+						span.students-tile__icon(aria-hidden='true')
+							+icon(item.icon)
+						span.students-tile__copy
+							span.students-tile__title= item.title
+							span.students-tile__text= item.text
+						+icon('icon-arrow-right')(class='students-tile__arrow')
+
+section.section.students-feed
+	.container
+		h2.students-head__title Объявления
+		ul.students-feed__grid
+			each item in studentNews
+				li
+					article.news-card
+						+picture('img/news/' + item.image + '@1x.jpg', 'news-card__photo picture picture--cover')(width='531', height='300', alt=item.alt)
+						.news-card__body
+							p.news-card__meta
+								span.tag= item.tag
+								time.news-card__date(datetime=item.date)= item.dateLabel
+							h3.news-card__title= item.title
+							p.news-card__text= item.text
+							a.news-card__more(href='novost.html')
+								span Подробнее
+								+icon('icon-arrow-circle')
+
+section.section.students-life
+	.container
+		.students-head
+			h2.students-head__title Студенческая жизнь
+			p.students-head__lead Учёба — не единственное, чем можно заняться в УИТИ.
+		ul.students-life__grid
+			each item in studentLife
+				li
+					article.news-card
+						+picture('img/news/' + item.image + '@1x.jpg', 'news-card__photo picture picture--cover')(width='531', height='300', alt=item.alt)
+						.news-card__body
+							h3.news-card__title= item.title
+							p.news-card__text= item.text
+
+section.section.students-career
+	.container
+		.parents-offer
+			img.parents-offer__wave(src='img/parents/wave.svg', alt='', width='1083', height='51')
+			span.parents-offer__blob(aria-hidden='true')
+			.parents-offer__copy
+				h2.parents-offer__title Практика в организациях
+				p.parents-offer__text Учебная, производственная и преддипломная практика в организациях Владикавказа.
+			a.btn.btn--white(href='#')
+				span.btn__text Подробнее

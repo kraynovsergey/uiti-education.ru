@@ -1,0 +1,193 @@
+@use '../base/helpers' as *;
+
+// Десктоп: две строки по три, иконки на волне. Mobile: список с вертикальной линией.
+.reasons {
+	position: relative;
+
+	overflow: hidden;
+
+	@include mobile {
+		padding-block: rem(48);
+	}
+
+	&__inner {
+		position: relative;
+	}
+
+	&__board {
+		position: relative;
+	}
+
+	&__head,
+	&__list {
+		position: relative;
+		z-index: 1;
+	}
+
+	&__head {
+		display: flex;
+		flex-direction: column;
+		gap: rem(20);
+		align-items: center;
+		margin-bottom: rem(60);
+
+		text-align: center;
+
+		@include mobile {
+			gap: rem(10);
+			margin-bottom: rem(24);
+		}
+	}
+
+	&__title,
+	&__name,
+	&__text {
+		margin: 0;
+	}
+
+	&__title {
+		color: rgb(var(--color-primary-700));
+		font-weight: 700;
+		font-size: fluid(50, 28);
+		font-family: var(--font-family-display);
+		line-height: 1;
+
+		@include mobile {
+			line-height: 1.1;
+		}
+	}
+
+	&__lead {
+		max-width: rem(1680);
+		margin: 0;
+
+		color: rgb(var(--color-text));
+		font-size: fluid(18, 16);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+
+		@include mobile {
+			color: rgb(var(--color-text-2));
+		}
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: rem(60) rem(20);
+		margin: 0;
+		padding: 0;
+
+		list-style: none;
+
+		@include mobile {
+			display: flex;
+			flex-direction: column;
+			gap: rem(24);
+		}
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: rem(20);
+		align-items: center;
+		padding: rem(20) fluid-between(32, 24, 1920, 1024);
+
+		text-align: center;
+
+		@include mobile {
+			position: relative;
+			z-index: 1;
+
+			flex-direction: row;
+			gap: rem(16);
+			align-items: flex-start;
+			padding: 0;
+
+			text-align: left;
+
+			&::after {
+				position: absolute;
+				top: rem(28);
+				left: rem(27);
+				z-index: 0;
+
+				width: rem(2);
+				height: calc(100% + #{rem(24)});
+
+				background-color: rgb(var(--color-primary-200));
+
+				content: '';
+			}
+
+			&:last-child::after {
+				content: none;
+			}
+		}
+	}
+
+	&__copy {
+		display: flex;
+		flex-direction: column;
+		gap: rem(10);
+		align-items: center;
+		width: 100%;
+
+		@include mobile {
+			gap: rem(6);
+			align-items: flex-start;
+			min-width: 0;
+		}
+	}
+
+	&__icon {
+		position: relative;
+		z-index: 1;
+
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: rem(100);
+		height: rem(100);
+
+		color: rgb(var(--color-primary-700));
+
+		background-color: rgb(var(--color-primary-200));
+		border-radius: 50%;
+
+		.icon {
+			width: 100%;
+			height: 100%;
+		}
+
+		@include mobile {
+			width: rem(56);
+			height: rem(56);
+		}
+	}
+
+	&__name {
+		color: rgb(var(--color-primary-700));
+		font-weight: 600;
+		font-size: fluid(22, 18);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+
+		@include mobile {
+			line-height: 1.3;
+		}
+	}
+
+	&__text {
+		color: rgb(var(--color-text));
+		font-size: fluid(20, 14);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+
+		@include mobile {
+			color: rgb(var(--color-text-2));
+		}
+	}
+}

@@ -1,0 +1,29 @@
+-
+	const searchHits = typeof searchResults !== 'undefined' ? searchResults : null
+	const searchValue = typeof searchQuery !== 'undefined' ? searchQuery : ''
+
+section.section.search-page
+	.container.search-page__column
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Поиск', href: pageLink, current: true }])
+		h1.search-page__title Поиск по сайту
+		.search-page__body
+			if searchHits
+				h2.search-page__result Результаты по запросу «#{searchValue}» — #{searchHits.length}
+			//- Форма статичная: выдачу результатов подключает бэкенд. Сейчас отправка открывает страницу с примером выдачи.
+			form.search-page__form.search-form(action='poisk-rezultaty.html', method='get', role='search')
+				label.search-form__label
+					span.sr-only Поиск по сайту
+					input.search-form__input(type='search', name='q', placeholder='Поиск по сайту', value=searchValue, autocomplete='off')
+				button.search-form__submit.btn-reset(type='submit', aria-label='Найти')
+					+icon('icon-search-line')
+			if searchHits
+				ul.search-hits
+					each hit in searchHits
+						li
+							a.search-hit(href=hit.href)
+								span.search-hit__icon(aria-hidden='true')
+									+icon('icon-file')
+								span.search-hit__text
+									span.search-hit__title= hit.title
+									span.search-hit__note= hit.note
+				p.search-page__updated Дата обновления: 1 сентября 2026

@@ -1,0 +1,135 @@
+-
+	const newsRubrics = [
+		{ text: 'Все новости', href: 'novosti.html', current: true },
+		{ text: 'События', href: '#' },
+		{ text: 'Патриотическое воспитание', href: '#' },
+		{ text: 'Безопасность', href: '#' },
+		{ text: 'Культура', href: '#' },
+		{ text: 'Учёба', href: '#' }
+	]
+	const newsItems = [
+		{
+			tag: 'События',
+			date: '2026-10-15',
+			dateLabel: '15 окт 2026',
+			title: 'Старт приёма на бакалавриат 2027/2028',
+			text: 'Два направления: «Туризм» и «Системный анализ и управление». Документы — лично или через Госуслуги.',
+			image: 'cover-1',
+			alt: 'Студенты обсуждают задание за ноутбуками'
+		},
+		{
+			tag: 'События',
+			date: '2026-10-14',
+			dateLabel: '14 окт 2026',
+			title: 'День открытых дверей: погружение в мир профессий!',
+			text: 'Школьники и родители познакомились с университетом и программой бакалавриата.',
+			image: 'cover-2',
+			alt: 'Занятие в компьютерном классе'
+		},
+		{
+			tag: 'Патриотическое воспитание',
+			date: '2026-09-24',
+			dateLabel: '24 сен 2026',
+			title: 'Лаборатория цифровых решений готова к занятиям',
+			text: 'Компьютеры с профессиональным ПО и интерактивная доска — всё готово к занятиям.',
+			image: 'cover-1',
+			alt: 'Студенты работают за компьютерами'
+		},
+		{
+			tag: 'Безопасность',
+			date: '2026-09-23',
+			dateLabel: '23 сен 2026',
+			title: 'Подключили электронную библиотеку IPR СМАРТ',
+			text: 'Доступ к учебникам и научным журналам — прямо из личного кабинета.',
+			image: 'cover-2',
+			alt: 'Студенты в компьютерном классе'
+		},
+		{
+			tag: 'События',
+			date: '2026-09-04',
+			dateLabel: '4 сен 2026',
+			title: 'Торжественная линейка',
+			text: 'Учебные материалы и консультации — в личном кабинете студента.',
+			image: 'cover-1',
+			alt: 'Студенты за ноутбуками в аудитории'
+		},
+		{
+			tag: 'Культура',
+			date: '2026-05-15',
+			dateLabel: '15 мая 2026',
+			title: 'Как подать документы через Госуслуги',
+			text: 'Пошаговая инструкция для абитуриентов.',
+			image: 'cover-2',
+			alt: 'Работа за компьютерами в лаборатории'
+		},
+		{
+			tag: 'Учёба',
+			date: '2026-05-14',
+			dateLabel: '14 мая 2026',
+			title: 'Доступная среда в университете',
+			text: 'Мультимедийная экспозиция с архивными материалами о героях СВО.',
+			image: 'cover-1',
+			alt: 'Студенты обсуждают проект'
+		},
+		{
+			tag: 'Патриотическое воспитание',
+			date: '2026-05-08',
+			dateLabel: '8 мая 2026',
+			title: 'Вступительные испытания: что сдавать',
+			text: 'Акция студентов в преддверии Дня Победы.',
+			image: 'cover-2',
+			alt: 'Занятие в аудитории с компьютерами'
+		},
+		{
+			tag: 'Патриотическое воспитание',
+			date: '2026-05-05',
+			dateLabel: '5 мая 2026',
+			title: 'Правила приёма на 2027/2028 учебный год',
+			text: 'Мероприятие о дружбе народов и единстве страны.',
+			image: 'cover-1',
+			alt: 'Студенты за ноутбуками'
+		}
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Новости', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Новости
+			p.directions-banner__lead События, достижения студентов и жизнь университета.
+
+section.section.news-list
+	.container
+		nav.news-list__rubrics(aria-label='Рубрики')
+			each rubric in newsRubrics
+				a.chip(href=rubric.href, class=rubric.current && 'is-active', aria-current=rubric.current && 'page')= rubric.text
+		ul.news-list__grid
+			each item in newsItems
+				li
+					article.news-card
+						+picture('img/news/' + item.image + '@1x.jpg', 'news-card__photo picture picture--cover')(width='531', height='300', alt=item.alt)
+						.news-card__body
+							p.news-card__meta
+								span.tag= item.tag
+								time.news-card__date(datetime=item.date)= item.dateLabel
+							h2.news-card__title= item.title
+							p.news-card__text= item.text
+							a.news-card__more(href='novost.html')
+								span Подробнее
+								+icon('icon-arrow-circle')
+		nav.news-list__pages.pagination(aria-label='Страницы')
+			a.pagination__btn(href='#', aria-label='Предыдущая страница')
+				+icon('icon-chevron')(class='pagination__arrow pagination__arrow--prev')
+			a.pagination__btn.is-active(href='novosti.html', aria-current='page') 1
+			a.pagination__btn(href='#') 2
+			a.pagination__btn(href='#') 3
+			span.pagination__ellipsis(aria-hidden='true') …
+			a.pagination__btn(href='#') 8
+			a.pagination__btn(href='#', aria-label='Следующая страница')
+				+icon('icon-chevron')(class='pagination__arrow pagination__arrow--next')
+		a.news-list__more.btn.btn--light.btn--block(href='#') Показать ещё

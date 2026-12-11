@@ -1,0 +1,138 @@
+-
+	const aboutFacts = [
+		{ label: 'Срок обучения', value: '4 года', note: 'бакалавриат, очная форма' },
+		{ label: 'Год основания', value: '2017', note: 'Владикавказ, ул.\u00A0Тельмана, д.\u00A02' },
+		{ label: 'Практика', value: '3 вида', note: 'учебная, производственная, преддипломная' },
+		{ label: 'Работаем', value: 'Пн–Сб', note: 'с 9:00 до 18:00' }
+	]
+	const aboutPrinciples = [
+		{
+			icon: 'icon-flask',
+			title: 'Практика с первого курса',
+			text: 'Учебная, производственная и преддипломная практика в организациях Владикавказа.'
+		},
+		{
+			icon: 'icon-people',
+			title: 'Цифровая среда',
+			text: 'Личный кабинет, онлайн-консультации преподавателей и электронная библиотека IPR СМАРТ.'
+		},
+		{
+			icon: 'icon-case',
+			title: 'Лаборатория цифровых решений',
+			text: 'Интерактивная доска и компьютеры с профессиональным ПО — 1С:Предприятие и ГАРАНТ.'
+		},
+		{
+			icon: 'icon-shield',
+			title: 'Доступная среда',
+			text: 'Пандусы, клавиатура Брайля, система «Исток» и версия сайта для слабовидящих.'
+		}
+	]
+	const aboutHistory = [
+		{ year: '2017', text: '18 апреля — основание университета', place: 'peak' },
+		{ year: 'Январь 2026', text: 'Начало работы во Владикавказе: оснащены аудитории, лаборатория и доступная среда', place: 'valley' },
+		{ year: 'Апрель 2026', text: 'Получение лицензии по направлению «Системный анализ и управление»', place: 'peak' },
+		{ year: 'Сегодня', text: 'Получение лицензии по направлению «Туризм»', place: 'valley' }
+	]
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Об университете', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Об университете
+			p.directions-banner__lead Университет во Владикавказе: бакалавриат «Туризм» и «Системный анализ и управление», цифровая образовательная среда и практика в организациях города.
+
+section.section.about-intro
+	.container.about-intro__grid
+		.about-intro__copy
+			h2.about-intro__title Учим тому, что нужно работодателям
+			p.about-intro__lead АНО ВО «Университет информационных технологий и инноваций» основан в апреле 2017 года, во Владикавказе работает с января 2026 года. Мы готовим бакалавров по направлениям «Туризм» (профиль «Внутренний и международный туризм») и «Системный анализ и управление» (профиль «Системный анализ и управление бизнес-процессами»).
+			p.about-intro__text Занятия проходят в аудиториях с компьютерами и в лаборатории цифровых решений, а материалы, задания и консультации преподавателей всегда под рукой — в личном кабинете и электронной библиотеке IPR СМАРТ.
+		+picture('img/about/photo@1x.jpg', 'about-intro__photo picture picture--cover')(width='760', height='520', alt='Занятие в аудитории университета')
+
+section.section.about-facts
+	.container
+		ul.about-facts__list
+			each fact in aboutFacts
+				li.about-facts__item
+					p.about-facts__label= fact.label
+					p.about-facts__value= fact.value
+					p.about-facts__note= fact.note
+
+section.section.about-principles
+	.container
+		.about-head
+			h2.about-head__title Наши принципы
+			p.about-head__lead Четыре вещи, на которых построено обучение.
+		ul.about-principles__list
+			each item in aboutPrinciples
+				li.about-principles__item
+					span.about-principles__icon(aria-hidden='true')
+						+icon(item.icon)
+					h3.about-principles__title= item.title
+					p.about-principles__text= item.text
+
+section.section.about-history
+	.container
+		.about-head
+			h2.about-head__title История
+		.about-history__board
+			img.about-history__curve.about-history__curve--desktop(src='img/about/curve.svg', alt='', width='1684', height='124')
+			img.about-history__curve.about-history__curve--mobile(src='img/about/curve-mobile.svg', alt='', width='25', height='433')
+			ol.about-history__list
+				each item in aboutHistory
+					li.about-history__item(class=`about-history__item--${item.place}`)
+						span.about-history__dot(aria-hidden='true')
+						.about-history__copy
+							p.about-history__year= item.year
+							p.about-history__text= item.text
+
+section.section.about-leaders
+	.container
+		.about-head
+			h2.about-head__title Руководство
+		.about-leaders__layout
+			+picture('img/about/portrait@1x.jpg', 'about-leaders__portrait picture picture--cover')(width='560', height='600', alt='Фото ректора будет от университета')
+			.about-rector
+				.about-rector__main
+					p.about-rector__tag Ректор
+					h3.about-rector__name Хутинаева Светлана Зураповна
+					p.about-rector__role Ректор Университета информационных технологий и инноваций.
+					ul.about-rector__contacts
+						li
+							a.about-rector__contact(href='tel:+79188269044')
+								span.about-rector__glyph(aria-hidden='true')
+									+icon('icon-phone')
+								span +7 (918) 826-90-44
+						li
+							a.about-rector__contact(href='mailto:info@uiti-education.ru')
+								span.about-rector__glyph(aria-hidden='true')
+									+icon('icon-envelope')
+								span info@uiti-education.ru
+					button.about-rector__write.js-question-open(type='button') Написать ректору
+				h3.about-rector__staff Проректор
+				.about-deputy
+					+picture('img/about/avatar@1x.jpg', 'about-deputy__avatar picture picture--cover')(width='64', height='64', alt='')
+					.about-deputy__copy
+						p.about-deputy__name Арсоева Ирина Васильевна
+						p.about-deputy__role Проректор по учебной работе
+		a.about-leaders__more(href='rukovodstvo.html') Все сведения о руководстве и педагогическом составе →
+
+section.section.about-partners
+	.container
+		.about-head
+			h2.about-head__title Партнёры
+			p.about-head__lead Организации Владикавказа, где студенты проходят практику.
+		ul.about-partners__list
+			- for (let index = 0; index < 6; index++)
+				li.about-partners__card
+					+picture('img/about/logo@1x.jpg', 'about-partners__logo picture picture--contain')(width='260', height='120', alt='Логотип партнёра')
+
+.about-closing
+	include _diploma.pug
+	include _apply.pug
+
+include _question.pug

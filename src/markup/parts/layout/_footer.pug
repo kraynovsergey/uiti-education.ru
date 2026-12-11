@@ -1,0 +1,166 @@
+//- Внутренние адреса появятся вместе со страницами.
+//- Профили соцсетей в макете не заданы: заглушки, открываются в новой вкладке.
+-
+  const footerLogoSrc = currentEnv === 'prod' ? 'img/footer/logo.svg' : '/src/assets/images/footer/logo.svg'
+  const footerPhone = { text: '+7 (918) 826-90-44', href: 'tel:+79188269044' }
+  const footerEmail = { text: 'info@uiti-education.ru', href: 'mailto:info@uiti-education.ru' }
+  const footerAddress = { text: 'г.\u00A0Владикавказ, ул.\u00A0Тельмана, д.\u00A02', href: 'kontakty.html' }
+  const footerSections = [
+    { text: 'Об университете', href: 'ob-universitete.html' },
+    { text: 'Направления обучения', href: 'napravleniya.html' },
+    { text: 'Абитуриенту', href: 'abiturientu.html' },
+    { text: 'Курсы', href: '#' },
+    { text: 'Студенту', href: 'studentu.html', place: 'desktop' },
+    { text: 'Родителям', href: 'roditelyam.html', place: 'desktop' },
+    { text: 'Новости', href: 'novosti.html' },
+    { text: 'Контакты', href: 'kontakty.html', place: 'mobile' }
+  ]
+  const footerSveden = [
+    { text: 'Сведения об организации', href: 'svedeniya.html', place: 'mobile' },
+    { text: 'Основные сведения', href: 'svedeniya.html', place: 'desktop' },
+    { text: 'Документы', href: 'dokumenty.html' },
+    { text: 'Образование', href: 'obrazovanie.html' },
+    { text: 'Руководство', href: 'rukovodstvo.html' },
+    { text: 'Педагогический состав', href: 'pedagogicheskij-sostav.html', place: 'desktop' },
+    { text: 'Материально-техническое обеспечение', href: 'materialno-tehnicheskoe-obespechenie.html', place: 'desktop' },
+    { text: 'Платные образовательные услуги', short: 'Платные услуги', href: 'platnye-uslugi.html' }
+  ]
+  const footerResources = [
+    {
+      full: 'Министерство науки и высшего образования Российской Федерации',
+      short: 'Минобрнауки России',
+      href: '#'
+    },
+    {
+      full: 'Министерство просвещения Российской Федерации',
+      short: 'Минпросвещения России',
+      href: '#'
+    },
+    {
+      full: 'Федеральная служба по надзору в сфере образования и науки',
+      short: 'Рособрнадзор',
+      href: '#'
+    },
+    {
+      full: 'Федеральный портал «Российское образование»',
+      short: 'Портал «Российское образование»',
+      href: '#'
+    },
+    {
+      full: 'Портал федеральных государственных образовательных стандартов высшего образования',
+      short: 'Портал ФГОС высшего образования',
+      href: '#'
+    },
+    {
+      full: 'Портал «Работа России»',
+      short: 'Портал «Работа России»',
+      href: '#'
+    },
+    {
+      full: 'Добро.рф — платформа для добрых дел',
+      short: 'Добро.рф',
+      href: '#'
+    },
+    {
+      full: 'ФГБУ «Центр защиты прав и интересов детей»',
+      short: 'Центр защиты прав и интересов детей',
+      href: '#'
+    },
+    {
+      full: 'Национальный антитеррористический комитет',
+      short: 'Национальный антитеррористический комитет',
+      href: '#'
+    },
+    {
+      full: 'Национальный центр информационного противодействия терроризму и экстремизму в образовательной среде и сети Интернет',
+      short: 'НЦПТИ — противодействие терроризму и экстремизму в образовательной среде',
+      href: '#'
+    }
+  ]
+
+mixin footer-link(item)
+  a.footer__link(href=item.href, target=item.external ? '_blank' : false, rel=item.external ? 'noopener noreferrer' : false)
+    if item.short
+      span.footer__label.footer__label--full= item.full
+      span.footer__label.footer__label--short= item.short
+    else
+      = item.text
+
+footer.footer(itemscope='', itemtype='https://schema.org/CollegeOrUniversity')
+  link(itemprop='url', href='https://uiti-education.ru/')
+  .container.footer__inner
+    .footer__main
+      .footer__brand
+        .footer__identity
+          a.footer__logo(href='index.html', aria-label=projectTitle)
+            img(src=footerLogoSrc, width='100', height='100', alt='')
+          p.footer__name(itemprop='name') Университет информационных технологий и инноваций
+        .footer__subscribe
+          p.footer__subscribe-title Подписывайтесь на нас
+          ul.footer__socials
+            li
+              a.footer__social(href='#', target='_blank', rel='noopener noreferrer', aria-label='Макс')
+                +icon('icon-max')
+            li
+              a.footer__social(href='#', target='_blank', rel='noopener noreferrer', aria-label='Telegram')
+                +icon('icon-telegram')
+            li
+              a.footer__social(href='#', target='_blank', rel='noopener noreferrer', aria-label='ВКонтакте')
+                +icon('icon-vk')
+
+      .footer__contacts
+        p.footer__title Контакты
+        ul.footer__contact-list
+          li
+            a.footer__contact(href=footerPhone.href)
+              +icon('icon-phone')
+              span.nums(itemprop='telephone')= footerPhone.text
+          li
+            a.footer__contact(href=footerAddress.href)
+              +icon('icon-map-pin')
+              span(itemprop='address', itemscope='', itemtype='https://schema.org/PostalAddress')
+                meta(itemprop='addressLocality', content='Владикавказ')
+                meta(itemprop='streetAddress', content='ул. Тельмана, д. 2')
+                meta(itemprop='addressCountry', content='RU')
+                = footerAddress.text
+          li
+            a.footer__contact(href=footerEmail.href)
+              +icon('icon-envelope')
+              span(itemprop='email')= footerEmail.text
+          li
+            p.footer__contact
+              +icon('icon-clock')
+              span.footer__hours
+                span Пн–Сб: 9:00–18:00
+                span.footer__hours-rest Вс: выходной
+              meta(itemprop='openingHours', content='Mo-Sa 09:00-18:00')
+
+      nav.footer__nav(aria-label='Разделы сайта')
+        p.footer__title Разделы сайта
+        ul.footer__list
+          each item in footerSections
+            li(class=item.place ? 'footer__item footer__item--' + item.place : 'footer__item')
+              +footer-link(item)
+
+      nav.footer__nav(aria-label='Сведения об организации')
+        p.footer__title Сведения об организации
+        ul.footer__list
+          each item in footerSveden
+            li(class=item.place ? 'footer__item footer__item--' + item.place : 'footer__item')
+              +footer-link(item)
+
+    nav.footer__resources(aria-label='Электронные ресурсы')
+      p.footer__title.footer__title--resources Электронные ресурсы
+      ul.footer__resources-list
+        each item in footerResources
+          li
+            +footer-link(Object.assign({}, item, { external: true }))
+
+    nav.footer__bar(aria-label='Правовая информация')
+      p.footer__copy
+        span.footer__copy-full © 2026 АНО ВО «Университет информационных технологий и инноваций»
+        span.footer__copy-short © 2026 УИТИ. Все права защищены.
+      .footer__policies
+        a.footer__policy(href='#') Политика конфиденциальности
+        a.footer__policy(href='politika.html') Политика обработки персональных данных
+        a.footer__policy.js-cookies-open(href='#') Политика cookies

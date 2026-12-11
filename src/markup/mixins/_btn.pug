@@ -1,0 +1,9 @@
+mixin btn(label, href)
+	if href
+		a.btn(href=href)&attributes(attributes)
+			span.btn__text= label
+			block
+	else
+		button.btn(type='button')&attributes(attributes)
+			span.btn__text= label
+			block

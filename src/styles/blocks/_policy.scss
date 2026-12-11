@@ -1,0 +1,256 @@
+@use '../base/helpers' as *;
+
+.policy {
+	padding-top: rem(48);
+	padding-bottom: rem(100);
+
+	@include mobile {
+		padding-top: rem(24);
+		padding-bottom: rem(48);
+	}
+
+	&__column {
+		display: flex;
+		flex-direction: column;
+		gap: rem(20);
+	}
+
+	&__title {
+		margin: 0;
+
+		color: rgb(var(--color-primary-700));
+		font-weight: 700;
+		font-size: fluid(50, 34);
+		font-family: var(--font-family-display);
+		line-height: 1;
+
+		@include mobile {
+			line-height: 1.1;
+		}
+	}
+
+	&__date {
+		margin: 0;
+
+		color: rgb(var(--color-text-2));
+		font-weight: 400;
+		font-size: rem(16);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+	}
+
+	&__layout {
+		display: grid;
+		grid-template-columns: rem(320) minmax(0, 1fr);
+		gap: rem(80);
+		align-items: start;
+		margin-top: rem(12);
+
+		@include tablet {
+			grid-template-columns: minmax(0, 1fr);
+			gap: rem(24);
+			margin-top: rem(8);
+		}
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: rem(20);
+		min-width: 0;
+
+		> :is(h2, h3, p, ul, ol, li, blockquote):not([class]) {
+			margin: 0;
+			padding: 0;
+		}
+
+		h2,
+		h3 {
+			scroll-margin-top: calc(var(--header-height) + #{rem(24)});
+
+			color: rgb(var(--color-primary-700));
+			font-weight: 600;
+			font-size: fluid(28, 20);
+			font-family: var(--font-family-display);
+			line-height: 1.3;
+		}
+
+		h3 {
+			font-size: fluid(22, 20);
+		}
+
+		p,
+		li {
+			color: rgb(var(--color-text));
+			font-weight: 400;
+			font-size: fluid(18, 16);
+			font-family: var(--font-family-display);
+			line-height: 1.4;
+		}
+
+		> :is(ul, ol):not([class]) {
+			display: flex;
+			flex-direction: column;
+			gap: rem(8);
+			padding-left: 1.2em;
+		}
+
+		a {
+			color: rgb(var(--color-primary-700));
+			text-decoration: underline;
+			text-underline-offset: 0.15em;
+
+			@include hover {
+				color: rgb(var(--color-primary-900));
+			}
+		}
+
+		> blockquote:not([class]) {
+			padding: rem(24);
+
+			color: rgb(var(--color-primary-700));
+			font-weight: 400;
+			font-size: rem(16);
+			font-family: var(--font-family-display);
+			font-style: normal;
+			line-height: 1.4;
+
+			background-color: rgb(var(--color-primary-100));
+			border-radius: rem(24);
+		}
+	}
+}
+
+.policy-toc {
+	position: sticky;
+	top: calc(var(--header-height) + #{rem(24)});
+
+	display: flex;
+	flex-direction: column;
+	gap: rem(4);
+	padding: rem(24);
+
+	background-color: rgb(var(--color-bg-2));
+	border-radius: rem(32);
+
+	@include tablet {
+		position: relative;
+		top: auto;
+	}
+
+	&__caption {
+		margin: 0 0 rem(8);
+		padding-inline: rem(16);
+
+		color: rgb(var(--color-muted));
+		font-weight: 500;
+		font-size: rem(14);
+		font-family: var(--font-family-text);
+		line-height: 1.3;
+	}
+
+	&__toggle {
+		display: none;
+	}
+
+	&__menu {
+		display: flex;
+		flex-direction: column;
+		gap: rem(4);
+	}
+
+	&__link {
+		display: block;
+		padding: rem(12) rem(16);
+
+		color: rgb(var(--color-text));
+		font-weight: 400;
+		font-size: rem(16);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+
+		border-radius: rem(16);
+
+		@include hover {
+			background-color: rgb(var(--color-white));
+		}
+
+		@include focus-ring;
+
+		&.is-current {
+			background-color: rgb(var(--color-white));
+		}
+	}
+
+	@include tablet {
+		padding: 0;
+
+		background: none;
+		border-radius: 0;
+
+		&__caption {
+			display: none;
+		}
+
+		&__toggle {
+			display: flex;
+			gap: rem(12);
+			align-items: center;
+			width: 100%;
+			min-height: rem(52);
+			padding: 0 rem(24);
+
+			color: rgb(var(--color-text));
+			font-weight: 400;
+			font-size: rem(16);
+			font-family: var(--font-family-display);
+			line-height: 1.4;
+			text-align: left;
+
+			background-color: rgb(var(--color-bg-2));
+			border: rem(1) solid rgb(var(--color-line));
+			border-radius: rem(100);
+
+			@include focus-ring;
+
+			span:first-child {
+				flex: 1;
+			}
+		}
+
+		&.is-open &__toggle {
+			border-color: rgb(var(--color-primary-700));
+		}
+
+		&__chevron {
+			display: flex;
+			flex-shrink: 0;
+
+			color: rgb(var(--color-primary-700));
+
+			transition: transform var(--transition);
+
+			.icon {
+				width: rem(20);
+				height: rem(20);
+			}
+		}
+
+		&.is-open &__chevron {
+			transform: rotate(180deg);
+		}
+
+		&__menu {
+			display: none;
+			margin-top: rem(8);
+			padding: rem(8);
+
+			background-color: rgb(var(--color-bg-2));
+			border-radius: rem(24);
+		}
+
+		&.is-open &__menu {
+			display: flex;
+		}
+	}
+}

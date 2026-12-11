@@ -1,0 +1,9 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Новости'
+	- const pageDescription = 'События, достижения студентов и жизнь университета.'
+	- const pageLink = 'novosti.html'
+
+block main
+	include ../parts/blocks/_news-page.pug

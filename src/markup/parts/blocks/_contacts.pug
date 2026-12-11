@@ -1,0 +1,112 @@
+-
+	const contacts = [
+		{
+			icon: 'icon-phone',
+			label: 'Приёмная комиссия',
+			value: '+7 (918) 826-90-44',
+			href: 'tel:+79188269044',
+			note: 'Приёмная комиссия, отдел кадров и бухгалтерия'
+		},
+		{
+			icon: 'icon-envelope',
+			label: 'Электронная почта',
+			value: 'info@uiti-education.ru',
+			href: 'mailto:info@uiti-education.ru',
+			note: 'Сюда же можно прислать сканы документов'
+		},
+		{
+			icon: 'icon-map-pin',
+			label: 'Адрес',
+			value: 'г.\u00A0Владикавказ, ул.\u00A0Тельмана, д.\u00A02',
+			note: 'Приёмная комиссия — по этому же адресу'
+		},
+		{
+			icon: 'icon-clock',
+			label: 'Режим работы',
+			value: 'Пн–Сб: 9:00–18:00',
+			note: 'Воскресенье — выходной'
+		}
+	]
+	const requisites = [
+		{
+			label: 'Полное наименование',
+			value: 'Автономная некоммерческая организация высшего образования «Университет информационных технологий и инноваций»'
+		},
+		{
+			label: 'Сокращённое наименование',
+			value: 'АНО ВО УИТИ'
+		},
+		{
+			label: 'Лицензия',
+			value: 'Выписка из реестра лицензий Рособрнадзора'
+		},
+		{
+			label: 'Юридический адрес',
+			value: '362021, РСО\u00A0— Алания, г.\u00A0Владикавказ, ул.\u00A0Тельмана, д.\u00A02'
+		},
+		{
+			label: 'Дата создания',
+			value: '18 апреля 2017 года'
+		}
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Контакты', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Контакты
+			p.directions-banner__lead Приёмная комиссия на связи Пн–Сб с 9:00 до 18:00.
+
+//-
+	Точка и масштаб карты задаются на .contacts-map: data-lat, data-lon, data-zoom.
+	Подпись точки — текст .js-contacts-map-label.
+	Ключ API не передаём: бесплатный тариф Яндекса работает без ключа и ограничивает число запросов в месяц.
+section.section.contacts-find
+	.container
+		.contacts-find__board
+			//-
+				На мобильном заголовок встаёт над картой, карточка — под ней.
+				На десктопе карточка лежит поверх карты.
+			.contacts-map.js-contacts-map#contacts-map(data-lat='43.04778', data-lon='44.67183', data-zoom='15')
+				span.contacts-map__caption.js-contacts-map-label(hidden='') УИТИ · Тельмана, 2
+				.contacts-map__canvas.js-contacts-map-canvas
+				p.contacts-map__fallback.js-contacts-map-fallback Карта не загрузилась. Адрес: г.&nbsp;Владикавказ, ул.&nbsp;Тельмана, д.&nbsp;2.
+				.contacts-map__zoom
+					button.contacts-map__zoom-btn.js-contacts-zoom-in(type='button', aria-label='Приблизить') +
+					button.contacts-map__zoom-btn.js-contacts-zoom-out(type='button', aria-label='Отдалить') −
+			.contacts-card
+				h2.contacts-find__title Как нас найти
+				p.contacts-card__lead Документы принимаем лично или через Госуслуги
+				ul.contacts-card__list
+					each item in contacts
+						li.contacts-card__row
+							span.contacts-card__icon(aria-hidden='true')
+								+icon(item.icon)
+							span.contacts-card__text
+								span.contacts-card__label= item.label
+								if item.href
+									a.contacts-card__value.nums(href=item.href)= item.value
+								else
+									span.contacts-card__value.nums= item.value
+								span.contacts-card__note= item.note
+				.contacts-card__actions
+					+btn('Позвонить', 'tel:+79188269044')
+					+btn('Построить маршрут', '#')(class='btn--outline', target='_blank', rel='noopener noreferrer')
+
+section.section.contacts-details
+	.container.contacts-details__grid
+		.contacts-details__copy
+			h2.contacts-details__title Реквизиты
+			dl.contacts-details__list
+				each item in requisites
+					.contacts-details__item
+						dt.contacts-details__label= item.label
+						dd.contacts-details__value= item.value
+		+apply-card
+
++apply-success

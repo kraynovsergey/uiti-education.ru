@@ -1,0 +1,15 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const programCode = '43.03.02'
+	- const pageTitle = 'Туризм'
+	- const pageDescription = 'Код 43.03.02. Профиль «Внутренний и международный туризм». Бакалавриат, очная форма, 4 года.'
+	- const pageLink = '43-03-02.html'
+	- const faqTitle = 'Часто задаваемые вопросы'
+	- const programFaqAnswer = 'Основной пакет документов включает: оригинал или ксерокопию документа, удостоверяющего личность и гражданство (паспорт); оригинал или ксерокопию документа о среднем общем или среднем профессиональном образовании (аттестат или диплом); документ, подтверждающий результаты ЕГЭ (если сдавали); 4 фотографии.'
+	- const faqItems = [{ q: 'Какие документы нужны для поступления?', a: programFaqAnswer }, { q: 'Предоставляется ли общежитие иногородним студентам?', a: programFaqAnswer }]
+
+block main
+	include ../parts/blocks/_program.pug
+	include ../parts/blocks/_apply.pug
+	include ../parts/blocks/_faq.pug

@@ -1,0 +1,51 @@
+@use '../base/helpers' as *;
+
+a {
+	color: currentColor;
+	text-decoration: none;
+}
+
+.link {
+	text-decoration-skip-ink: none;
+}
+
+.link-full {
+	&::after {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 5;
+
+		content: '';
+	}
+}
+
+.link-more {
+	display: inline-flex;
+	gap: rem(12);
+	align-items: center;
+	padding: rem(12) rem(24);
+
+	color: rgb(var(--color-primary-700));
+	font-weight: 500;
+	font-size: rem(18);
+	font-family: var(--font-family-display);
+	line-height: 1.4;
+
+	border-radius: rem(20);
+
+	transition: color var(--transition);
+
+	@include hover {
+		color: rgb(var(--color-primary-900));
+	}
+
+	@include focus-ring;
+
+	.icon {
+		width: rem(24);
+		height: rem(24);
+	}
+}

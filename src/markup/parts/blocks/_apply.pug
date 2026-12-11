@@ -1,0 +1,21 @@
+-
+  const applyPoints = [
+    'Консультация по условиям поступления',
+    'Помощь в сборе необходимых документов',
+    'Приглашение на День открытых дверей'
+  ]
+
+section#apply.section.apply
+  .container.apply__grid
+    .apply__copy
+      h2.apply__title Сделай первый шаг к профессии
+      p.apply__lead.apply__lead--long Оставьте заявку, и специалист приемной комиссии свяжется с вами, чтобы ответить на вопросы и помочь с выбором направления.
+      p.apply__lead.apply__lead--short Оставь заявку — специалист приёмной комиссии перезвонит и ответит на вопросы.
+      ul.apply__points
+        each point in applyPoints
+          li.apply__point
+            span.apply__mark(aria-hidden='true')
+              +icon('icon-check-circle')
+            span= point
+    +apply-card
++apply-success

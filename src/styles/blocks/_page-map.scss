@@ -1,0 +1,63 @@
+@use '../base/helpers' as *;
+
+.page-map {
+	padding-top: rem(48);
+	padding-bottom: rem(120);
+
+	@include mobile {
+		padding-top: rem(32);
+		padding-bottom: rem(64);
+	}
+
+	&__title {
+		margin: 0;
+
+		color: rgb(var(--color-primary-700));
+		font-weight: 700;
+		font-size: fluid(50, 34);
+		font-family: var(--font-family-display);
+		line-height: 1.1;
+	}
+
+	&__label {
+		color: rgb(var(--color-text));
+		font-weight: 600;
+		font-size: fluid(20, 18);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: rem(16);
+		margin: rem(32) 0 0;
+		padding: 0;
+
+		list-style: none;
+
+		a {
+			color: rgb(var(--color-primary-700));
+			font-weight: 500;
+			font-size: fluid(18, 16);
+			font-family: var(--font-family-display);
+			line-height: 1.4;
+			text-decoration: underline;
+			text-underline-offset: 0.15em;
+
+			@include hover {
+				color: rgb(var(--color-primary-900));
+			}
+		}
+
+		ul {
+			display: flex;
+			flex-direction: column;
+			gap: rem(8);
+			margin: rem(8) 0 0;
+			padding-left: rem(24);
+
+			list-style: disc;
+		}
+	}
+}

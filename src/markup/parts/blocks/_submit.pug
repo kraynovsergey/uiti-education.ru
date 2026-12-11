@@ -1,0 +1,68 @@
+-
+	const submitOnline = [
+		'Войдите на Госуслуги и откройте услугу «Поступление в вуз онлайн»',
+		'Выберите УИТИ и направление: «Туризм» или «Системный анализ и управление»',
+		'Прикрепите сканы документов и отправьте заявление',
+		'Следите за статусом заявления в личном кабинете Госуслуг'
+	]
+	const submitVisit = [
+		'г. Владикавказ, ул. Тельмана, д. 2',
+		'Пн–Сб: 9:00–18:00, Вс — выходной',
+		'Телефон приёмной комиссии: +7 (918) 826-90-44'
+	]
+	const submitDocs = [
+		'Паспорт',
+		'Аттестат с приложением',
+		'СНИЛС',
+		'6 фото 3×4',
+		'Паспорт родителя (до 18 лет)'
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Абитуриенту', href: 'abiturientu.html' }, { text: 'Как подать документы', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Как подать документы
+			p.directions-banner__lead По закону документы для поступления принимаются только через Госуслуги или лично в приёмной комиссии. Выберите удобный способ.
+
+section.section.submit
+	.container.submit__layout
+		.submit__main
+			article.submit-card
+				h2.submit-card__title Через Госуслуги
+				p.submit-card__lead Подайте заявление из дома — понадобится подтверждённая учётная запись на Госуслугах.
+				ul.submit-card__list
+					each item in submitOnline
+						li.submit-card__item
+							span.submit-card__mark(aria-hidden='true')
+								+icon('icon-check')
+							span= item
+				+btn('Перейти на Госуслуги', '#')(target='_blank', rel='noopener noreferrer')
+			article.submit-card
+				h2.submit-card__title Лично в приёмной комиссии
+				p.submit-card__lead Приходите с оригиналами документов — поможем заполнить заявление на месте.
+				ul.submit-card__list
+					each item, index in submitVisit
+						li.submit-card__item
+							span.submit-card__mark(aria-hidden='true')
+								+icon('icon-check')
+							span
+								if index === 2
+									| Телефон приёмной комиссии: #[a.nums(href='tel:+79188269044') +7 (918) 826-90-44]
+								else
+									= item
+				+btn('Как добраться', 'kontakty.html')
+		aside.submit-aside
+			h2.submit-aside__title Какие документы понадобятся
+			ul.submit-aside__list
+				each item in submitDocs
+					li.submit-aside__item
+						span.submit-aside__mark(aria-hidden='true')
+							+icon('icon-check')
+						span= item
+			p.submit-aside__help Нужна помощь? Позвоните: #[a.nums(href='tel:+79188269044') +7 (918) 826-90-44]

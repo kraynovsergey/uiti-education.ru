@@ -1,0 +1,15 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Главная страница'
+	- const pageDescription = 'Бакалавриат УИТИ во Владикавказе: системный анализ и управление, туризм.'
+	- const pageLink = 'index.html'
+
+block main
+	include ../parts/blocks/_hero.pug
+	include ../parts/blocks/_reasons.pug
+	include ../parts/blocks/_programs.pug
+	include ../parts/blocks/_apply.pug
+	include ../parts/blocks/_news.pug
+	include ../parts/blocks/_diploma.pug
+	include ../parts/blocks/_faq.pug

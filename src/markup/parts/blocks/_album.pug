@@ -1,0 +1,94 @@
+-
+	const albumCatalog = {
+		a1: {
+			grid: 'img/album/photo-1@1x.jpg',
+			slide: 'img/viewer/photo-1@1x.jpg',
+			thumb: 'img/viewer/photo-2@1x.jpg',
+			alt: 'Студенты за ноутбуками в аудитории'
+		},
+		a2: {
+			grid: 'img/album/photo-2@1x.jpg',
+			slide: 'img/album/photo-2@1x.jpg',
+			thumb: 'img/album/photo-2@1x.jpg',
+			alt: 'Занятие в компьютерном классе'
+		},
+		a3: {
+			grid: 'img/album/photo-3@1x.jpg',
+			slide: 'img/album/photo-3@1x.jpg',
+			thumb: 'img/viewer/photo-3@1x.jpg',
+			alt: 'Студенты разбирают код за ноутбуками'
+		},
+		a4: {
+			grid: 'img/album/photo-4@1x.jpg',
+			slide: 'img/album/photo-4@1x.jpg',
+			thumb: 'img/album/photo-4@1x.jpg',
+			alt: 'Обсуждение задания в аудитории'
+		}
+	}
+	const albumShots = [
+		{ ratio: '420', height: 420, id: 'a1' },
+		{ ratio: '320', height: 320, id: 'a2' },
+		{ ratio: '520', height: 520, id: 'a3' },
+		{ ratio: '360', height: 360, id: 'a4' },
+		{ ratio: '320', height: 320, id: 'a2' },
+		{ ratio: '480', height: 480, id: 'a1' },
+		{ ratio: '360', height: 360, id: 'a4' },
+		{ ratio: '420', height: 420, id: 'a1' },
+		{ ratio: '520', height: 520, id: 'a3' },
+		{ ratio: '360', height: 360, id: 'a4' },
+		{ ratio: '420', height: 420, id: 'a1' },
+		{ ratio: '300', height: 300, id: 'a2' }
+	]
+
+section.section.album-page
+	.container.album-page__body
+		.album-page__intro
+			+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Галерея', href: 'galereya.html' }, { text: 'Посвящение в студенты', href: pageLink, current: true }])
+			h1.album-page__title Посвящение в студенты
+			p.album-page__meta
+				+tag('События')
+				span.album-page__note 5 сентября 2026 · 48 фото
+			p.album-page__lead Фотографии с мероприятий и занятий университета.
+		ul.album-page__grid
+			each shot, index in albumShots
+				- const file = albumCatalog[shot.id]
+				li
+					button.album-shot.js-album-shot(class='album-shot--' + shot.ratio, type='button', data-index=index, aria-label=file.alt, aria-haspopup='dialog', aria-controls='album-viewer')
+						+picture(file.grid, 'album-shot__photo picture picture--cover')(width='544', height=shot.height, alt=file.alt)
+		//
+			Кнопка статичная: подгрузку следующей порции фото подключает бэкенд.
+		a.album-page__more.btn.btn--light(href='#') Загрузить ещё 36 фото
+
+dialog#album-viewer.viewer.js-album-viewer(aria-labelledby='album-viewer-title', data-total='48')
+	.viewer__bar
+		p#album-viewer-title.viewer__caption
+			span Посвящение в студенты
+			span.js-album-viewer-count  · 1 / 48
+		.viewer__tools
+			button.viewer__tool.viewer__expand.js-album-expand.btn-reset(type='button', aria-label='На весь экран', aria-pressed='false')
+				+icon('icon-expand')
+			a.viewer__tool.js-album-viewer-download(href='img/viewer/photo-1-desktop@2x.jpg', download='', aria-label='Скачать фото')
+				+icon('icon-download')
+			button.viewer__tool.viewer__tool--close.js-album-close.btn-reset(type='button', aria-label='Закрыть')
+				+icon('icon-close')
+	.viewer__main
+		.viewer__nav
+			button.viewer__arrow.js-album-prev.btn-reset(type='button', aria-label='Предыдущее фото')
+				+icon('icon-arrow-left')
+			button.viewer__arrow.viewer__arrow--next.js-album-next.btn-reset(type='button', aria-label='Следующее фото')
+				+icon('icon-arrow-left')
+		.swiper.viewer__photos.js-album-swiper
+			.swiper-wrapper
+				each shot in albumShots
+					- const file = albumCatalog[shot.id]
+					.swiper-slide
+						+picture(file.slide, 'viewer__photo picture picture--cover')(width='1280', height='760', alt=file.alt)
+	.viewer__strip
+		.swiper.viewer__thumbs.js-album-thumbs
+			.swiper-wrapper
+				each shot in albumShots
+					- const file = albumCatalog[shot.id]
+					.swiper-slide
+						button.viewer__thumb.btn-reset(type='button', aria-label=file.alt, aria-pressed='false')
+							+picture(file.thumb, 'viewer__thumb-photo picture picture--cover')(width='120', height='80', alt='')
+		p.viewer__hint Листайте фото свайпом

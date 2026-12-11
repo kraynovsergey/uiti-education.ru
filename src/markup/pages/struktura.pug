@@ -1,0 +1,10 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const svedenCurrent = 'struktura.html'
+	- const pageTitle = svedenPages.find(item => item.href === svedenCurrent).title
+	- const pageDescription = svedenPages.find(item => item.href === svedenCurrent).description
+	- const pageLink = 'struktura.html'
+
+block main
+	include ../parts/blocks/_sveden.pug

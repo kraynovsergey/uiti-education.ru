@@ -1,0 +1,20 @@
+-
+  const admissionAnswer = 'Заявление, паспорт, документ об образовании с приложением, СНИЛС и согласие на обработку персональных данных. Полный список — в разделе «Абитуриенту».'
+  const faqList = typeof faqItems !== 'undefined' ? faqItems : [
+    { q: 'Какие документы нужны для поступления?', a: admissionAnswer },
+    { q: 'Нужно ли сдавать вступительные экзамены?', a: admissionAnswer },
+    { q: 'Как формируется конкурсный список поступающих?', a: admissionAnswer }
+  ]
+  const faqHeading = typeof faqTitle !== 'undefined' ? faqTitle : 'Часто задаваемые вопросы о поступлении'
+
+section.section.faq
+  .container
+    h2.faq__title= faqHeading
+    .faq__list.js-accordion
+      each item in faqList
+        details.faq__item
+          summary.faq__summary
+            span.faq__question= item.q
+            span.faq__caret(aria-hidden='true')
+              +icon('icon-caret')
+          p.faq__answer= item.a

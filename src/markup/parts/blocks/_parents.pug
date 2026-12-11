@@ -1,0 +1,145 @@
+-
+	const parentsReasons = [
+		{
+			icon: 'icon-shield',
+			title: 'Доступная среда',
+			text: 'Доступная среда: пандусы, клавиатура Брайля и система «Исток» для слабослышащих.'
+		},
+		{
+			icon: 'icon-people',
+			title: 'Связь с преподавателями',
+			text: 'Вопросы по учёбе можно задать онлайн — в личном кабинете студента.'
+		},
+		{
+			icon: 'icon-chart',
+			title: 'Успеваемость онлайн',
+			text: 'Расписание, оценки и задания — в личном кабинете студента.'
+		},
+		{
+			icon: 'icon-award',
+			title: 'Диплом бакалавра',
+			text: 'Высшее образование по лицензированным программам бакалавриата.'
+		}
+	]
+	const parentsBenefits = [
+		{
+			icon: 'icon-wallet',
+			title: 'Оплата по договору',
+			text: 'Условия и график оплаты прописаны в договоре — без скрытых платежей.'
+		},
+		{
+			icon: 'icon-calc',
+			title: 'Налоговый вычет',
+			text: 'Верните до 13% от суммы оплаты через налоговую.'
+		},
+		{
+			icon: 'icon-heart',
+			title: 'Материнский капитал',
+			text: 'Можно направить на оплату обучения в университете.'
+		},
+		{
+			icon: 'icon-grad',
+			title: 'Образовательный кредит',
+			text: 'С господдержкой: платить после выпуска.'
+		}
+	]
+	const parentsContact = [
+		'Учебники и материалы — в электронной библиотеке IPR СМАРТ',
+		'Онлайн-консультации преподавателей в личном кабинете',
+		'Личный кабинет студента: расписание, оценки и задания',
+		'Новости и объявления — на официальном сайте университета'
+	]
+	const parentsHonest = [
+		'Официальная информация о работе университета — только на сайте',
+		'Участие в платных дополнительных услугах — по желанию'
+	]
+	const parentsAnswer = 'Через личный кабинет студента: там расписание, оценки и задания. Вопросы можно задать преподавателю онлайн.'
+	const faqTitle = 'Часто задаваемые вопросы'
+	const faqItems = [
+		{ q: 'Как следить за успеваемостью ребёнка?', a: parentsAnswer },
+		{ q: 'Можно ли вернуть деньги, если ребёнок отчислится?', a: parentsAnswer },
+		{ q: 'Кто подписывает договор, если студенту нет 18 лет?', a: parentsAnswer },
+		{ q: 'Какие документы нужны для налогового вычета?', a: parentsAnswer }
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Родителям', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Родителям
+			p.directions-banner__lead Отвечаем на главные вопросы: безопасность, качество обучения, оплата и связь с университетом.
+
+section.section.parents-why
+	.container
+		h2.parents-why__title Почему родители выбирают нас
+		ul.parents-cards
+			each item in parentsReasons
+				li.parents-card
+					span.parents-card__icon(aria-hidden='true')
+						+icon(item.icon)
+					h3.parents-card__title= item.title
+					p.parents-card__text= item.text
+
+section.section.parents-split.parents-split--muted
+	.container.parents-split__grid
+		.parents-split__copy
+			h2.parents-split__title Всегда на связи с вами
+			p.parents-split__lead Вы будете знать, как учится ваш ребёнок, без лишних звонков и поездок.
+			ul.parents-list
+				each item in parentsContact
+					li.parents-list__item
+						span.parents-list__check(aria-hidden='true')
+							+icon('icon-check')
+						span.parents-list__text= item
+		+picture('img/parents/photo@1x.jpg', 'parents-split__photo picture picture--cover')(width='760', height='480', alt='Студенты работают за ноутбуками в аудитории университета')
+
+section.section.parents-pay
+	.container
+		.parents-pay__head
+			h2.parents-pay__title Оплата и выгоды
+			p.parents-pay__lead Можно платить частями и вернуть часть стоимости обучения.
+		ul.parents-cards
+			each item in parentsBenefits
+				li.parents-card
+					span.parents-card__icon(aria-hidden='true')
+						+icon(item.icon)
+					h3.parents-card__title= item.title
+					p.parents-card__text= item.text
+		.parents-offer
+			img.parents-offer__wave(src='img/parents/wave.svg', alt='', width='1083', height='51')
+			span.parents-offer__blob(aria-hidden='true')
+			.parents-offer__copy
+				h2.parents-offer__title Верните до 13% стоимости обучения
+				p.parents-offer__text Налоговый вычет может получить работающий родитель. Подготовим все документы: договор, лицензию и справку об оплате.
+			a.btn.btn--white(href='#')
+				span.btn__text Как получить вычет
+
+section.section.parents-split.parents-split--muted.parents-split--photo
+	.container.parents-split__grid
+		+picture('img/parents/photo@1x.jpg', 'parents-split__photo picture picture--cover')(width='760', height='480', alt='Студенты на занятии в компьютерном классе')
+		.parents-split__copy
+			h2.parents-split__title Прозрачно и честно
+			p.parents-split__lead Все условия обучения и оплаты прописаны в договоре — без дополнительных сборов.
+			ul.parents-list
+				each item in parentsHonest
+					li.parents-list__item
+						span.parents-list__check(aria-hidden='true')
+							+icon('icon-check')
+						span.parents-list__text= item
+				li.parents-list__item
+					span.parents-list__check(aria-hidden='true')
+						+icon('icon-check')
+					span.parents-list__text
+						| Вопросы и обращения — ректору: 
+						a.parents-list__mail(href='mailto:info@uiti-education.ru') info@uiti-education.ru
+			button.btn.parents-split__write.js-question-open(type='button')
+				span.btn__text Написать ректору
+
+include _apply.pug
+include _faq.pug
+include _question.pug

@@ -1,0 +1,59 @@
+@use '../base/helpers' as *;
+
+.breadcrumbs {
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: rem(10);
+		align-items: center;
+	}
+
+	&__item {
+		display: flex;
+		gap: rem(10);
+		align-items: center;
+	}
+
+	&__link,
+	&__sep,
+	&__current {
+		font-weight: 500;
+		font-size: rem(14);
+		font-family: var(--font-family-text);
+		line-height: 1.3;
+	}
+
+	&__link,
+	&__sep {
+		color: rgb(var(--color-muted));
+	}
+
+	&__current {
+		color: rgb(var(--color-primary-700));
+	}
+
+	&__link {
+		transition: color var(--transition);
+
+		@include hover {
+			color: rgb(var(--color-primary-700));
+		}
+	}
+
+	&--purple {
+		.breadcrumbs__link,
+		.breadcrumbs__sep {
+			color: rgb(var(--color-primary-200));
+		}
+
+		.breadcrumbs__current {
+			color: rgb(var(--color-white));
+		}
+
+		.breadcrumbs__link {
+			@include hover {
+				color: rgb(var(--color-white));
+			}
+		}
+	}
+}

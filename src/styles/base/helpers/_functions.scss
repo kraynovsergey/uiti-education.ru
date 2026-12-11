@@ -1,0 +1,42 @@
+/* https://github.com/aleksanderlamkov/future-tech/blob/main/styles/helpers/_functions.scss */
+
+@use 'sass:math';
+@use 'sass:color';
+@use 'variables' as *;
+
+@function hextorgb($hex) {
+	@return color.channel($hex, 'red', $space: rgb), color.channel($hex, 'green', $space: rgb),
+		color.channel($hex, 'blue', $space: rgb);
+}
+
+@function rem($pixel) {
+	@if math.is-unitless($pixel) {
+		@return math.div($pixel, 16) + rem;
+	} @else {
+		@error 'Не используйте единицы измерения при работе с функцией rem()! Передавайте аргументом только числа.';
+	}
+}
+
+@function fluid($max: 100, $min: 10) {
+	$maxSize: math.div($max, 16);
+	$minSize: math.div($min, 16);
+	$maxWidth: math.div($maxViewportWidth, 16);
+	$minWidth: math.div($minViewportWidth, 16);
+
+	$slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+	$yAxisIntersection: -$minWidth * $slope + $minSize;
+
+	@return clamp(#{$minSize * 1rem}, #{$yAxisIntersection * 1rem} + #{$slope * 100vw}, #{$maxSize * 1rem});
+}
+
+// Линейный размер между двумя ширинами вьюпорта, не между 1920 и 375.
+@function fluid-between($max, $min, $max-vw, $min-vw) {
+	$max-size: math.div($max, 16);
+	$min-size: math.div($min, 16);
+	$max-width: math.div($max-vw, 16);
+	$min-width: math.div($min-vw, 16);
+	$slope: math.div($max-size - $min-size, $max-width - $min-width);
+	$intersection: -$min-width * $slope + $min-size;
+
+	@return clamp(#{$min-size * 1rem}, #{$intersection * 1rem} + #{$slope * 100vw}, #{$max-size * 1rem});
+}

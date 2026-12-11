@@ -1,0 +1,9 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Поиск по сайту'
+	- const pageDescription = 'Поиск по страницам сайта университета.'
+	- const pageLink = 'poisk.html'
+
+block main
+	include ../parts/blocks/_search.pug

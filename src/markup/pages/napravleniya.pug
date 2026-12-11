@@ -1,0 +1,11 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Направления обучения'
+	- const pageDescription = 'Два направления бакалавриата: «Туризм» и «Системный анализ и управление». Очная форма, 4 года. Приём с 2027/2028 учебного года.'
+	- const pageLink = 'napravleniya.html'
+
+block main
+	include ../parts/blocks/_directions.pug
+	include ../parts/blocks/_apply.pug
+	include ../parts/blocks/_faq.pug

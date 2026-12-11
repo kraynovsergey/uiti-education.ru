@@ -1,0 +1,66 @@
+-
+	const applyPrograms = [
+		{ code: '27.03.03', title: 'Системный анализ и управление' },
+		{ code: '43.03.02', title: 'Туризм' }
+	]
+
+dialog#apply-request.dialog(aria-labelledby='apply-request-title')
+	span.dialog__blob(aria-hidden='true')
+	span.dialog__grabber(aria-hidden='true')
+	button.dialog__close.btn-reset(type='submit', form='apply-request-close', aria-label='Закрыть')
+		+icon('icon-close')
+	form#apply-request-close.dialog__sheet(method='dialog')
+	//
+		Демо для вёрстки: атрибуты data-demo и data-demo-dialog.
+		На WordPress снимите data-demo — тогда форма отправится вашим обработчиком.
+		После успешной отправки закройте это окно (dialog.close()) и откройте:
+		document.getElementById('apply-success').showModal()
+		Имя из поля name подставьте в [data-demo-name]: «, Анна» или пустая строка, если имени нет.
+		Поля: name, phone, email (необязательно), program (код направления), education (school или college), consent.
+		Закрытие обоих окон уже есть: крестик, Escape и клик по затемнению. У «Заявка отправлена» ещё кнопка «Хорошо».
+	form#apply-request-form.dialog__sheet(action='#', method='post', data-demo='', data-demo-dialog='apply-success')
+		.apply-dialog__head
+			h2#apply-request-title.dialog__title Подать заявку
+			p.dialog__text Оставьте контакты — специалист приёмной комиссии перезвонит и поможет с выбором.
+		.apply-dialog__body
+			.apply-dialog__row
+				label.field
+					span.field__label Имя *
+					input.field__control(type='text', name='name', placeholder='Как к вам обращаться', autocomplete='name', required)
+				label.field
+					span.field__label Телефон *
+					input.field__control(type='tel', name='phone', placeholder='+7 (___) ___-__-__', autocomplete='tel', inputmode='tel', pattern='\\+7 \\(\\d{3}\\) \\d{3}-\\d{2}-\\d{2}', required)
+			label.field
+				span.field__label Email
+				input.field__control(type='email', name='email', placeholder='Необязательно — пришлём подборку программ', autocomplete='email')
+			.apply-dialog__program.js-apply-program
+				span.apply-dialog__caption Направление *
+				select.apply-dialog__native(name='program', required, tabindex='-1')
+					option(value='', disabled, selected) Выберите направление
+					each item in applyPrograms
+						option(value=item.code)= `${item.code} ${item.title}`
+				button.apply-dialog__toggle.btn-reset(type='button', aria-expanded='false', aria-controls='apply-program-list', aria-haspopup='listbox')
+					span.apply-dialog__value.js-apply-program-value Выберите направление
+					span.apply-dialog__chevron(aria-hidden='true')
+						+icon('icon-chevron')
+				ul#apply-program-list.apply-dialog__menu(role='listbox', aria-label='Направление')
+					each item in applyPrograms
+						li
+							button.apply-dialog__option(type='button', role='option', data-value=item.code, aria-selected='false')
+								span.apply-dialog__option-label= `${item.code} ${item.title}`
+								span.apply-dialog__check(aria-hidden='true')
+									+icon('icon-check')
+			.apply-dialog__set(role='group', aria-labelledby='apply-education-label')
+				p#apply-education-label.field__label Поступаю после
+				.apply-dialog__radios
+					+radio('Школа', 'education', 'school', true)
+					+radio('Колледж или вуз', 'education', 'college')
+			label.checkbox
+				input.checkbox__input(type='checkbox', name='consent', required)
+				span.checkbox__box(aria-hidden='true')
+				span.checkbox__label
+					| Я соглашаюсь с 
+					a.apply-dialog__policy(href='#', target='_blank', rel='noopener noreferrer') политикой обработки персональных данных
+			button.btn.btn--block(type='submit')
+				span.btn__text Отправить заявку
+			p.apply-dialog__note Перезвоним в рабочее время: Пн–Сб с 9:00 до 18:00

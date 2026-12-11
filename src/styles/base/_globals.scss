@@ -1,0 +1,182 @@
+// @link https://rolle.design/native-css-variables-vs-scss-variables
+
+@use 'helpers/functions' as *;
+@use 'helpers/media' as *;
+@use 'helpers/mixins' as *;
+@use 'helpers/variables' as *;
+
+:root {
+	--container-width: #{rem($container-width)};
+	// 40 на 1920 → 20 на tablet-13 → 16 на mobile-s
+	--container-padding-x: #{fluid-between(40, 20, $maxViewportWidth, $tablet-13)};
+	--scroll-bar: #{rem(15)};
+	--gap: #{fluid(40, 16)};
+	--100vw: calc(100vw - var(--scroll-bar));
+	--header-height: #{rem(226)};
+	--section-space-y: #{fluid(80, 40)};
+
+	--font-family-display: 'Exo 2', sans-serif;
+	--font-family-text: 'Nunito', sans-serif;
+	--font-family-base: var(--font-family-display);
+
+	// Каналы RGB через запятую. Прозрачность: rgba(var(--color-*), 0.7)
+	--color-primary-900: #{hextorgb(#440f3d)};
+	--color-primary-700: #{hextorgb(#702963)};
+	--color-primary-500: #{hextorgb(#8d4f83)};
+	--color-primary-200: #{hextorgb(#e6d2e3)};
+	--color-primary-100: #{hextorgb(#f4eaf2)};
+
+	--color-text: #{hextorgb(#222222)};
+	--color-text-2: #{hextorgb(#444444)};
+	--color-muted: #{hextorgb(#9595a2)};
+	--color-line: #{hextorgb(#e0d6de)};
+	--color-bg: #{hextorgb(#f0f0f0)};
+	--color-bg-2: #{hextorgb(#f5f5f5)};
+	--color-white: #{hextorgb(#ffffff)};
+
+	--color-gold: #{hextorgb(#d4af37)};
+	--color-error: #{hextorgb(#c70067)};
+
+	--shadow-modal: 0 #{rem(32)} #{rem(80)} rgba(var(--color-primary-900), 0.25);
+	--shadow-knob: 0 #{rem(2)} #{rem(4)} rgba(var(--color-primary-900), 0.2);
+
+	--radius-pill: #{rem(100)};
+	--radius-modal: #{rem(40)};
+	--radius-card: #{rem(32)};
+	--radius-field: #{rem(24)};
+	--radius-check: #{rem(6)};
+
+	--transition: 0.3s ease-in-out;
+
+	@include tablet-13 {
+		--container-padding-x: #{fluid-between(20, 16, $tablet-13, $mobile-s)};
+	}
+
+	@include mobile-s {
+		--container-padding-x: #{rem(16)};
+	}
+
+	// Полная шапка держится до tablet-11: поля уже 40px, строка меню ещё помещается.
+	@include tablet-11 {
+		--header-height: #{rem(76)};
+	}
+}
+
+html {
+	scroll-padding-top: var(--header-height);
+}
+
+body {
+	@include type-body-m;
+
+	min-width: 320px;
+	margin-right: 0 !important;
+
+	color: rgb(var(--color-text));
+	font-synthesis: none;
+
+	background-color: rgb(var(--color-white));
+}
+
+.container {
+	width: 100%;
+	max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+	margin-inline: auto;
+	padding-inline: var(--container-padding-x);
+}
+
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+main {
+	flex-grow: 1;
+}
+
+:focus-visible {
+	outline: rem(2) solid currentColor;
+	outline-offset: rem(3);
+}
+
+a,
+button,
+input,
+textarea,
+select,
+* {
+	-webkit-tap-highlight-color: transparent;
+}
+
+h1,
+.text-h1 {
+	@include type-h1;
+}
+
+h2,
+.text-h2 {
+	@include type-h2;
+}
+
+h3,
+.text-h3 {
+	@include type-h3;
+}
+
+h4,
+.text-h4 {
+	@include type-h4;
+}
+
+h5,
+.text-h5 {
+	@include type-h5;
+}
+
+h6,
+.text-h6 {
+	@include type-body-s;
+
+	font-weight: 600;
+}
+
+.text-body-l {
+	@include type-body-l;
+}
+
+.text-body-m {
+	@include type-body-m;
+}
+
+.text-body-s {
+	@include type-body-s;
+}
+
+.text-button {
+	@include type-button;
+}
+
+.text-nav {
+	@include type-nav;
+}
+
+.text-caption {
+	@include type-caption;
+}
+
+.text-tag {
+	@include type-tag;
+}
+
+.text-number {
+	@include type-number;
+}
+
+.nums {
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+a {
+	color: currentColor;
+}

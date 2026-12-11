@@ -1,0 +1,17 @@
+mixin checkbox(label, name = '', checked = false)
+	label.checkbox&attributes(attributes)
+		input.checkbox__input(type='checkbox', name=name, checked=checked)
+		span.checkbox__box(aria-hidden='true')
+		span.checkbox__label= label
+
+mixin radio(label, name = '', value = '', checked = false)
+	label.radio&attributes(attributes)
+		input.radio__input(type='radio', name=name, value=value, checked=checked)
+		span.radio__box(aria-hidden='true')
+		span.radio__label= label
+
+mixin toggle(name = '', checked = false)
+	label.toggle&attributes(attributes)
+		input.toggle__input(type='checkbox', name=name, checked=checked)
+		span.toggle__track
+			span.toggle__knob

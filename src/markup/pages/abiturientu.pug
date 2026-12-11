@@ -1,0 +1,14 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Абитуриенту'
+	- const pageDescription = 'Приём на бакалавриат с 2027/2028 учебного года: шаги поступления, документы, сроки и оплата.'
+	- const pageLink = 'abiturientu.html'
+	- const faqTitle = 'Часто задаваемые вопросы'
+	- const admitFaqAnswer = 'Заявление, паспорт, документ об образовании с приложением, СНИЛС и согласие на обработку персональных данных. Полный список — в разделе «Абитуриенту».'
+	- const faqItems = [{ q: 'Какие документы нужны для поступления?', a: admitFaqAnswer }, { q: 'Нужно ли сдавать вступительные экзамены?', a: admitFaqAnswer }, { q: 'Есть ли бюджетные места?', a: admitFaqAnswer }]
+
+block main
+	include ../parts/blocks/_applicants.pug
+	include ../parts/blocks/_apply.pug
+	include ../parts/blocks/_faq.pug

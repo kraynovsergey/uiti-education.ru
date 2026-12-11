@@ -1,0 +1,131 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'UI Kit'
+	- const pageDescription = 'Базовые компоненты УИТИ'
+	- const pageLink = 'ui-kit.html'
+	-
+		const crumbs = [
+			{ text: 'Главная', href: 'index.html' },
+			{ text: 'Абитуриенту', href: '#' },
+			{ text: 'Текущая страница' },
+		]
+
+block main
+	section.section.ui-kit
+		.container
+			h1 UI Kit
+
+			p.text-body-m Компоненты для вёрстки. Страницы сайта сюда не входят.
+
+			.ui-kit__block
+				h2 Типографика
+				p.text-h1 Построй своё будущее
+				p.text-h2 Построй своё будущее
+				p.text-h3 Построй своё будущее
+				p.text-h4 Построй своё будущее
+				p.text-h5 Построй своё будущее
+				p.text-body-l Построй своё будущее
+				p.text-body-m Построй своё будущее
+				p.text-body-s Построй своё будущее
+				p.text-button Построй своё будущее
+				p.text-nav Построй своё будущее
+				p.text-caption Построй своё будущее
+				p.text-tag Построй своё будущее
+				p.text-number.nums 15 000
+
+			.ui-kit__block
+				h2 Кнопки
+				.ui-kit__row
+					+btn('Подать заявку', '#')
+					+btn('Подать заявку', '#')(class='btn--m')
+					+btn('Подробнее о программе', '#')(class='btn--light')
+					+btn('Подробнее о программе', '#')(class='btn--light btn--m')
+					+btn('Подробнее о программе', '#')(class='btn--outline')
+					+btn('Подробнее о программе', '#')(class='btn--outline btn--m')
+				.ui-kit--on-purple
+					.ui-kit__row
+						+btn('Подать заявку', '#')(class='btn--white')
+						+btn('Подать заявку', '#')(class='btn--white btn--m')
+						+btn('Подробнее о программе', '#')(class='btn--outline-white')
+						+btn('Подробнее о программе', '#')(class='btn--outline-white btn--m')
+				.ui-kit__row
+					+link-more('Подробнее', '#')
+
+			.ui-kit__block
+				h2 Теги, фильтры, пагинация
+				.ui-kit__row
+					+tag('09.02.07')
+					+tag('09.02.07')(class='tag--dark')
+					+tag('09.02.07')(class='tag--outline')
+				.ui-kit__row
+					+chip('Все направления')
+					+chip('Все направления')(class='is-active')
+					+chip('Все направления')
+				nav.pagination(aria-label='Страницы')
+					button.pagination__btn(type='button', aria-label='Предыдущая страница')
+						+icon('icon-chevron')(class='pagination__arrow pagination__arrow--prev')
+					button.pagination__btn.is-active(type='button', aria-current='page') 1
+					button.pagination__btn(type='button') 2
+					button.pagination__btn(type='button') 3
+					button.pagination__btn(type='button', aria-label='Следующая страница')
+						+icon('icon-chevron')(class='pagination__arrow pagination__arrow--next')
+
+			.ui-kit__block
+				h2 Хлебные крошки
+				+breadcrumbs(crumbs)
+				.ui-kit--on-purple
+					+breadcrumbs(crumbs)(class='breadcrumbs--purple')
+
+			.ui-kit__block
+				h2 Поля
+				.ui-kit__panel
+					.ui-kit__grid
+						+field('Имя', 'text', 'name')
+						+field('Имя', 'text', 'name-focus')
+						+field('Укажите телефон', 'tel', 'phone')(class='is-invalid')
+							span.field__note.field__note--error
+								+icon('icon-alert')
+								| Укажите телефон
+					.ui-kit__grid
+						+field-textarea('Сообщение', 'message')
+							span.field__counter 0 / 500
+						+field-select('Выберите направление', 'direction')
+							option(value='dev') Разработка и управление программным обеспечением
+				.ui-kit--on-purple
+					.ui-kit__grid
+						+field('Имя', 'text', 'name-purple')(class='field--purple')
+						+field('Email', 'email', 'email-purple')(class='field--purple')
+
+			.ui-kit__block
+				h2 Выбор
+				.ui-kit__row
+					+checkbox('Я согласен с политикой обработки персональных данных', 'policy')
+					+checkbox('Обязательное согласие', 'policy-error')(class='is-invalid')
+					+checkbox('Уже отмечено', 'policy-on', true)
+				.ui-kit__row
+					+radio('Очно', 'form', 'offline', true)
+					+radio('Онлайн', 'form', 'online')
+					+toggle('notify')
+					+toggle('notify-on', true)
+
+			.ui-kit__block
+				h2 Сообщения
+				.ui-kit__grid
+					+alert('Заявка отправлена', 'Мы свяжемся с вами в ближайшее время.', 'icon-ok')(class='alert--success')
+					+alert('Не удалось отправить', 'Проверьте соединение и попробуйте ещё раз.', 'icon-alert')(class='alert--error')
+					+alert('Подсказка', 'Поля со звёздочкой обязательны.', 'icon-info')(class='alert--info')
+
+			.ui-kit__block
+				h2 Карточка и модалка
+				.card
+					h3 Информационные системы и программирование
+					p.text-body-s Очная форма · от 75 000 ₽ / год
+					+link-more('Подробнее', '#')
+				.dialog.dialog--preview
+					button.dialog__close.btn-reset(type='button', aria-label='Закрыть')
+						+icon('icon-close')
+					h3 Оставить заявку
+					+field('Имя', 'text', 'modal-name')
+					+field('Email', 'email', 'modal-email')
+					+btn('Отправить данные')(class='btn--light btn--block')

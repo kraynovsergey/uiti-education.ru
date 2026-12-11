@@ -1,0 +1,19 @@
+-
+  const diplomaImg = currentEnv === 'prod' ? 'img/diploma/folder@1x.png' : '/src/assets/images/diploma/folder@1x.png'
+  const diplomaImg2 = currentEnv === 'prod' ? 'img/diploma/folder@2x.png' : '/src/assets/images/diploma/folder@2x.png'
+
+section.section.diploma
+  span.diploma__blob.diploma__blob--a(aria-hidden='true')
+  span.diploma__blob.diploma__blob--b(aria-hidden='true')
+  .container
+    .diploma__card
+      span.diploma__glow(aria-hidden='true')
+      .diploma__copy
+        h2.diploma__title
+          span.diploma__line.diploma__line--desktop Диплом бакалавра
+          span.diploma__line.diploma__line--mobile Электронная библиотека IPR СМАРТ
+        p.diploma__lead Четыре года — и у тебя высшее образование и востребованная профессия: аналитик или специалист в сфере туризма.
+      .diploma__art
+        span.diploma__halo(aria-hidden='true')
+        span.diploma__ring(aria-hidden='true')
+        img.diploma__folder(src=diplomaImg, srcset=diplomaImg + ' 1x, ' + diplomaImg2 + ' 2x', width='523', height='327', alt='Папка с дипломом бакалавра')

@@ -1,0 +1,118 @@
+@use '../base/helpers' as *;
+
+.btn-reset {
+	margin: 0;
+	padding: 0;
+
+	color: currentColor;
+
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+}
+
+.btn {
+	display: inline-flex;
+	flex-shrink: 0;
+	gap: rem(8);
+	align-items: center;
+	justify-content: center;
+	min-height: rem(48);
+	margin: 0;
+	padding: rem(14) rem(28);
+
+	color: rgb(var(--color-white));
+	font-weight: 600;
+	font-size: rem(18);
+	font-family: var(--font-family-display);
+	line-height: 1.1;
+	white-space: nowrap;
+	text-align: center;
+
+	background-color: rgb(var(--color-primary-700));
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+
+	transition:
+		background-color var(--transition),
+		color var(--transition),
+		border-color var(--transition);
+
+	@include hover {
+		background-color: rgb(var(--color-primary-900));
+	}
+
+	@include focus-ring;
+
+	&:disabled,
+	&.is-disabled {
+		opacity: 0.45;
+
+		pointer-events: none;
+	}
+
+	&--m {
+		min-height: rem(38);
+		padding: rem(10) rem(20);
+
+		font-size: rem(16);
+	}
+
+	&--light {
+		color: rgb(var(--color-primary-700));
+
+		background-color: rgb(var(--color-bg));
+
+		@include hover {
+			background-color: rgb(var(--color-primary-100));
+		}
+	}
+
+	&--outline {
+		min-height: rem(50);
+
+		color: rgb(var(--color-primary-700));
+
+		background-color: transparent;
+		border-color: rgb(var(--color-primary-700));
+
+		@include hover {
+			background-color: rgb(var(--color-primary-100));
+		}
+
+		&.btn--m {
+			min-height: rem(40);
+		}
+	}
+
+	&--white {
+		color: rgb(var(--color-primary-700));
+
+		background-color: rgb(var(--color-white));
+
+		@include hover {
+			background-color: rgb(var(--color-primary-100));
+		}
+	}
+
+	&--outline-white {
+		min-height: rem(50);
+
+		color: rgb(var(--color-white));
+
+		background-color: transparent;
+		border-color: rgb(var(--color-white));
+
+		@include hover {
+			background-color: rgba(var(--color-white), 0.16);
+		}
+
+		&.btn--m {
+			min-height: rem(40);
+		}
+	}
+
+	&--block {
+		width: 100%;
+	}
+}

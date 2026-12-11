@@ -1,0 +1,57 @@
+@use '../base/helpers' as *;
+
+.alert {
+	display: flex;
+	gap: rem(12);
+	align-items: flex-start;
+	padding: rem(16) rem(20) rem(16) rem(16);
+
+	border-radius: rem(20);
+
+	&--success,
+	&--info {
+		color: rgb(var(--color-primary-700));
+
+		background-color: rgb(var(--color-primary-100));
+	}
+
+	&--error {
+		color: rgb(var(--color-error));
+
+		background-color: rgb(var(--color-bg-2));
+		border: 1px solid rgb(var(--color-error));
+	}
+
+	&__icon {
+		display: flex;
+		flex-shrink: 0;
+
+		color: inherit;
+
+		.icon {
+			width: rem(22);
+			height: rem(22);
+		}
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: rem(4);
+	}
+
+	&__title {
+		font-weight: 600;
+		font-size: rem(16);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+	}
+
+	&__text {
+		color: rgb(var(--color-text-2));
+		font-weight: 500;
+		font-size: rem(14);
+		font-family: var(--font-family-text);
+		line-height: 1.3;
+	}
+}

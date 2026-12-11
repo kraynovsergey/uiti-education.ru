@@ -1,0 +1,11 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const pageTitle = 'Поиск по сайту'
+	- const pageDescription = 'Результаты поиска по запросу «правила приёма».'
+	- const pageLink = 'poisk-rezultaty.html'
+	- const searchQuery = 'правила приёма'
+	- const searchResults = [{ title: 'Правила приёма на 2027/2028 учебный год', note: 'Абитуриенту · Приём 2027/2028', href: 'priem.html' }, { title: 'Правила приёма обучающихся', note: 'Сведения · Документы', href: 'dokumenty.html' }, { title: 'Как подать документы', note: 'Абитуриенту', href: 'kak-podat-dokumenty.html' }, { title: 'Сроки приёма', note: 'Абитуриенту', href: 'abiturientu.html' }, { title: 'Старт приёма на бакалавриат 2027/2028', note: 'Новости', href: 'novost.html' }]
+
+block main
+	include ../parts/blocks/_search.pug

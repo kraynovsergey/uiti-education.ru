@@ -1,0 +1,13 @@
+@use '../base/helpers' as *;
+
+.scrollbar-hidden {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.scroll-section {
+	scroll-margin-top: var(--header-height);
+}

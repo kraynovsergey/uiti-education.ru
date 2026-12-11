@@ -1,0 +1,37 @@
+include ../_config.pug
+include ../mixins/*.pug
+
+block variables
+	- const pageTitle = ''
+	- const pageDescription = ''
+
+doctype html
+html.no-js(lang='ru')
+	head
+		include ../parts/layout/_head.pug
+	body
+		//SVG спрайты
+		div(aria-hidden='true', hidden)
+			include ../../assets/icons/sprite-mono.svg
+			include ../../assets/icons/sprite-multi.svg
+
+		.wrapper
+			block header
+				//Шапка
+				.header-slot
+					include ../parts/layout/_header.pug
+
+			//Тело
+			main.main
+				block main
+
+			block footer
+				//Подвал
+				include ../parts/layout/_footer.pug
+
+			include ../parts/layout/_cookies.pug
+
+		block scripts_before
+
+		block scripts
+			script(src='/src/scripts/main.ts', type='module')

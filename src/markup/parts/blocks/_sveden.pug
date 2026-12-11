@@ -1,0 +1,86 @@
+-
+  const svedenPage = svedenPages.find(item => item.href === svedenCurrent)
+  const svedenCrumbs = [
+    { text: 'Главная', href: 'index.html' },
+    { text: 'Сведения', href: 'svedeniya.html' },
+    { text: svedenPage.crumb, href: svedenPage.href, current: true }
+  ]
+  const svedenSubjects = []
+  svedenPage.blocks.forEach(block => {
+    if (!block.teachers) return
+    block.teachers.forEach(teacher => {
+      teacher.subjects.forEach(subject => {
+        if (!svedenSubjects.includes(subject)) svedenSubjects.push(subject)
+      })
+    })
+  })
+
+section.section.sveden-head
+  .container
+    +breadcrumbs(svedenCrumbs)
+    h2.sveden-head__title Сведения об образовательной организации
+
+section.section.sveden
+  .container.sveden__layout
+    nav.sveden-nav.js-sveden-nav(aria-label='Разделы сведений об образовательной организации')
+      button.sveden-nav__toggle.btn-reset.js-sveden-nav-button(type='button', aria-expanded='false', aria-controls='sveden-nav-menu')
+        span.sveden-nav__value= `Раздел: ${svedenPage.nav}`
+        span.sveden-nav__chevron(aria-hidden='true')
+          +icon('icon-chevron')
+      ul#sveden-nav-menu.sveden-nav__menu
+        each item in svedenPages
+          li.sveden-nav__item
+            a.sveden-nav__link(href=item.href, class=item.href === svedenPage.href ? 'is-current' : false, aria-current=item.href === svedenPage.href ? 'page' : false)
+              span.sveden-nav__label= item.nav
+              span.sveden-nav__check(aria-hidden='true')
+                +icon('icon-check')
+
+    .sveden__content
+      h1.sveden__title= svedenPage.title
+      each block in svedenPage.blocks
+        if block.title
+          h2.sveden__subtitle= block.title
+        if block.rows
+          dl.sveden-table
+            each row in block.rows
+              +sveden-row(row)
+        if block.docs
+          .sveden-docs
+            each doc in block.docs
+              +sveden-doc(doc)
+        if block.teachers
+          .sveden-staff.js-sveden-staff
+            form.sveden-filters.js-sveden-filters(role='search')
+              label.sveden-filters__search
+                span.sr-only Поиск по фамилии или дисциплине
+                input.sveden-filters__input.js-sveden-search(type='search', name='q', placeholder='Поиск по фамилии или дисциплине', autocomplete='off')
+                button.sveden-filters__submit.btn-reset(type='submit', aria-label='Найти')
+                  +icon('icon-search-line')
+              .sveden-filters__select.js-sveden-subject
+                button.sveden-filters__toggle.btn-reset(type='button', aria-expanded='false', aria-controls='sveden-subjects', aria-haspopup='listbox')
+                  span.sveden-filters__value.js-sveden-subject-value Все дисциплины
+                  span.sveden-filters__chevron(aria-hidden='true')
+                    +icon('icon-chevron')
+                ul#sveden-subjects.sveden-filters__menu(role='listbox', aria-label='Дисциплина')
+                  li
+                    button.sveden-filters__option.is-current(type='button', role='option', data-value='', aria-selected='true')
+                      span.sveden-filters__label Все дисциплины
+                      span.sveden-filters__check(aria-hidden='true')
+                        +icon('icon-check')
+                  each subject in svedenSubjects
+                    li
+                      button.sveden-filters__option(type='button', role='option', data-value=subject, aria-selected='false')
+                        span.sveden-filters__label= subject
+                        span.sveden-filters__check(aria-hidden='true')
+                          +icon('icon-check')
+            .sveden-teachers
+              each teacher in block.teachers
+                article.sveden-teacher(data-subjects=teacher.subjects.join('|'))
+                  +picture('img/sveden/teacher@1x.jpg', 'sveden-teacher__photo picture picture--cover')(width='88', height='88', alt='')
+                  .sveden-teacher__text
+                    h2.sveden-teacher__name= teacher.name
+                    p.sveden-teacher__role= teacher.role
+                    p.sveden-teacher__subjects= `Дисциплины: ${teacher.subjects.join(', ')}`
+                    p.sveden-teacher__meta= teacher.meta
+            p.sveden-teachers__empty.js-sveden-empty(hidden) Ничего не найдено
+      p.sveden__updated= svedenUpdated

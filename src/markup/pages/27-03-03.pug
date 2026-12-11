@@ -1,0 +1,15 @@
+extends ../layouts/_default.pug
+
+block variables
+	- const programCode = '27.03.03'
+	- const pageTitle = 'Системный анализ и управление'
+	- const pageDescription = 'Код 27.03.03. Профиль «Системный анализ и управление бизнес-процессами». Бакалавриат, очная форма, 4 года.'
+	- const pageLink = '27-03-03.html'
+	- const faqTitle = 'Часто задаваемые вопросы'
+	- const programFaqAnswer = 'Основной пакет документов включает: оригинал или ксерокопию документа, удостоверяющего личность и гражданство (паспорт); оригинал или ксерокопию документа о среднем общем или среднем профессиональном образовании (аттестат или диплом); документ, подтверждающий результаты ЕГЭ (если сдавали); 4 фотографии.'
+	- const faqItems = [{ q: 'Какие документы нужны для поступления?', a: programFaqAnswer }, { q: 'Предоставляется ли общежитие иногородним студентам?', a: programFaqAnswer }]
+
+block main
+	include ../parts/blocks/_program.pug
+	include ../parts/blocks/_apply.pug
+	include ../parts/blocks/_faq.pug

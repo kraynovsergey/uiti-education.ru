@@ -1,0 +1,19 @@
+User-agent: *
+Disallow: /
+
+#Disallow: /manager/
+#Disallow: /core/
+#Disallow: /connectors/
+#Disallow: /src/
+#Disallow: /vite/
+#Disallow: /*?
+
+#User-agent: Yandex
+#Disallow: /manager/
+#Disallow: /core/
+#Disallow: /connectors/
+#Disallow: /src/
+#Disallow: /vite/
+#Clean-Param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid
+
+#Sitemap: 

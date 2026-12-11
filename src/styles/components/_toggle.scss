@@ -1,0 +1,50 @@
+@use '../base/helpers' as *;
+
+.toggle {
+	position: relative;
+
+	display: inline-flex;
+
+	cursor: pointer;
+
+	&__input {
+		@include sr-only;
+	}
+
+	&__track {
+		display: flex;
+		align-items: center;
+		width: rem(48);
+		height: rem(28);
+		padding: rem(3);
+
+		background-color: rgb(var(--color-line));
+		border-radius: rem(14);
+
+		transition: background-color var(--transition);
+	}
+
+	&__knob {
+		width: rem(22);
+		height: rem(22);
+
+		background-color: rgb(var(--color-white));
+		border-radius: 50%;
+		box-shadow: var(--shadow-knob);
+
+		transition: transform var(--transition);
+	}
+
+	&__input:checked + &__track {
+		background-color: rgb(var(--color-primary-700));
+
+		.toggle__knob {
+			transform: translateX(#{rem(20)});
+		}
+	}
+
+	&__input:focus-visible + &__track {
+		outline: rem(2) solid rgb(var(--color-primary-700));
+		outline-offset: rem(3);
+	}
+}

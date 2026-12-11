@@ -1,0 +1,89 @@
+-
+	const creditFacts = [
+		{ label: 'Ставка', value: '3% годовых', note: 'остальные доплачивает государство' },
+		{ label: 'Банк', value: 'Сбербанк и РНКБ', note: 'анкета — на сайтах банков' },
+		{ label: 'Срок возврата', value: 'до 15 лет', note: 'обязательный льготный платеж' },
+		{ label: 'С какого возраста', value: 'с 14 лет', note: 'до 18 лет — с согласия родителей' }
+	]
+	const creditSteps = [
+		{ title: 'Заключите договор', text: 'Подпишите договор на платное обучение с университетом.' },
+		{ title: 'Придите в банк', text: 'С паспортом, договором и счётом на оплату — или оставьте заявку на сайте банка.' },
+		{ title: 'Подпишите кредит', text: 'Ознакомьтесь с условиями и подпишите кредитный договор.' },
+		{ title: 'Учитесь', text: 'Банк перечисляет оплату на счёт университета.' }
+	]
+	const creditWho = [
+		'Граждане России от 14 лет (до 18 лет — с согласием родителей)',
+		'Поступающие и уже обучающиеся на платной основе',
+		'Несовершеннолетним под залог кредит не выдаётся'
+	]
+	const creditDocs = [
+		'Паспорт',
+		'Договор на платное обучение с университетом',
+		'Счёт на оплату и согласие родителя (до 18 лет)'
+	]
+	const faqTitle = 'Часто задаваемые вопросы'
+	const creditAnswer = 'Да, кредит возвращается по графику банка, но льготный период заканчивается раньше. Подробности — в условиях банка.'
+	const faqItems = [
+		{ q: 'Нужно ли платить, если студент отчислится?', a: creditAnswer },
+		{ q: 'Можно ли погасить кредит досрочно?', a: creditAnswer },
+		{ q: 'Влияет ли академический отпуск на выплаты?', a: creditAnswer }
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Образовательный кредит', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Образовательный кредит
+			p.directions-banner__lead Учитесь сейчас — платите после выпуска. Кредит с господдержкой на обучение в университете.
+
+section.section.credit-facts
+	.container
+		ul.credit-facts__list
+			each fact in creditFacts
+				li.credit-facts__item
+					p.credit-facts__label= fact.label
+					p.credit-facts__value.nums= fact.value
+					p.credit-facts__note= fact.note
+
+section.section.credit-steps
+	.container
+		.credit-steps__head
+			h2.credit-steps__title Как оформить кредит
+			p.credit-steps__lead Приёмная комиссия выдаст договор и счёт на оплату — с ними можно идти в банк.
+		ol.credit-steps__list
+			each step, index in creditSteps
+				li.credit-steps__item
+					span.credit-steps__num.nums= String(index + 1).padStart(2, '0')
+					h3.credit-steps__name= step.title
+					p.credit-steps__text= step.text
+
+section.section.credit-split
+	.container.credit-split__grid
+		.credit-split__col
+			h2.credit-split__title Кто может получить
+			ul.credit-split__list
+				each item in creditWho
+					li.credit-split__item
+						span.credit-split__mark(aria-hidden='true')
+							+icon('icon-check')
+						span= item
+		.credit-split__col
+			h2.credit-split__title Какие документы нужны
+			ul.credit-split__list
+				each item in creditDocs
+					li.credit-split__item
+						span.credit-split__mark(aria-hidden='true')
+							+icon('icon-check')
+						span= item
+
+include _apply.pug
+include _faq.pug
+
+section.section.section--pt0.credit-note
+	.container
+		p.credit-note__text Оператор программы — ФГБОУ ДПО «Институт развития профессионального образования», консультации: #[a.nums(href='tel:+79870600276') +7 (987) 060-02-76]. Условия могут меняться — уточняйте в банке.

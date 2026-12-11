@@ -1,0 +1,8 @@
+mixin alert(title, text, iconName = 'icon-info')
+	div.alert&attributes(attributes)
+		span.alert__icon(aria-hidden='true')
+			+icon(iconName)
+		span.alert__body
+			span.alert__title= title
+			if text
+				span.alert__text= text

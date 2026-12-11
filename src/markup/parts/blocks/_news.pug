@@ -1,0 +1,54 @@
+-
+  const newsWave = currentEnv === 'prod' ? 'img/news/wave.svg' : '/src/assets/images/news/wave.svg'
+  const newsFile = (file) => (currentEnv === 'prod' ? 'img/news/' : '/src/assets/images/news/') + file
+  const news = [
+    {
+      tag: 'Событие',
+      date: '15 окт 2026',
+      title: 'Старт приёма на бакалавриат 2027/2028',
+      text: 'Два направления: «Туризм» и «Системный анализ и управление». Документы — лично или через Госуслуги.',
+      image: 'news-1',
+      alt: 'Студенты обсуждают задание за ноутбуками',
+      mid: false
+    },
+    {
+      tag: 'Событие',
+      date: '14 окт 2026',
+      title: 'День открытых дверей: погружение в мир профессий!',
+      text: 'Школьники и родители познакомились с университетом и программой бакалавриата.',
+      image: 'news-2',
+      alt: 'Занятие в компьютерном классе',
+      mid: true
+    },
+    {
+      tag: 'Учёба',
+      date: '23 сен 2026',
+      title: 'Подключили электронную библиотеку IPR СМАРТ',
+      text: 'Доступ к учебникам и научным журналам — прямо из личного кабинета.',
+      image: '',
+      alt: '',
+      mid: false
+    }
+  ]
+
+section.section.news
+  .container.news__layout
+    h2.news__title Последние новости
+    +link-more('Все новости', 'novosti.html')(class='news__all')
+    .news__board
+      img.news__wave(src=newsWave, width='1920', height='129', alt='', aria-hidden='true')
+      ul.news__list
+        each item in news
+          li.news__card(class=(item.mid ? 'news__card--mid' : '') + (item.image ? '' : ' news__card--text'))
+            if item.image
+              +picture('img/news/' + item.image + '@1x.jpg', 'news__photo picture picture--cover')(width='341', height='200', alt=item.alt)
+            .news__content
+              .news__meta
+                span.news__tag= item.tag
+                time.news__date= item.date
+              .news__copy
+                h3.news__name= item.title
+                p.news__text= item.text
+            a.news__more(href='novost.html')
+              span Подробнее
+              +icon('icon-arrow-circle')

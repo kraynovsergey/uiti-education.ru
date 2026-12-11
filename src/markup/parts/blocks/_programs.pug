@@ -1,0 +1,20 @@
+-
+  const programs = [
+    { num: '01', title: 'Системный анализ и управление', profile: 'Профиль «Системный анализ и управление бизнес-процессами»', href: '27-03-03.html' },
+    { num: '02', title: 'Туризм', profile: 'Профиль «Внутренний и международный туризм»', href: '43-03-02.html' }
+  ]
+
+section#programs.section.programs
+  .container
+    .programs__head
+      h2.programs__title Направления обучения
+      p.programs__lead 27.03.03 «Системный анализ и управление» · очно · 4 года. Вот что ты будешь изучать.
+    +link-more('Все направления', 'napravleniya.html')(class='programs__all')
+    ul.programs__list
+      each item in programs
+        li.programs__item
+          span.programs__num.nums= item.num
+          .programs__body
+            h3.programs__name= item.title
+            p.programs__profile= item.profile
+          +link-more('Подробнее', item.href)(class='programs__more')

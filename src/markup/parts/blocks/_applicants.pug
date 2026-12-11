@@ -1,0 +1,108 @@
+-
+	const admitSteps = [
+		{ title: 'Выбери направление', text: '«Туризм» или «Системный анализ и управление» — очная форма, 4 года.' },
+		{ title: 'Подай документы', text: 'Лично в приёмной комиссии (ул. Тельмана, 2) или через Госуслуги.' },
+		{ title: 'Сдай испытания', text: 'Русский язык и два профильных предмета — по ЕГЭ или на внутренних экзаменах университета.' },
+		{ title: 'Заключи договор', text: 'Обучение платное. Можно оформить образовательный кредит под 3%.' },
+		{ title: 'Приходи 1 сентября', text: 'Начало учебного года и знакомство с группой.' }
+	]
+	const admitDocs = [
+		{ id: 'application', title: 'Заявление о приёме', note: 'Бланк на сайте, заполнить от руки' },
+		{ id: 'passport', title: 'Паспорт', note: 'Документ, удостоверяющий личность' },
+		{ id: 'education', title: 'Документ об образовании', note: 'Аттестат или диплом с приложением' },
+		{ id: 'snils', title: 'СНИЛС', note: 'При наличии' },
+		{ id: 'consent', title: 'Согласие на обработку персональных данных', note: 'Бланк на сайте, подпись от руки' },
+		{ id: 'photo', title: 'Фотография', note: 'Для сдающих внутренние испытания' },
+		{ id: 'name-change', title: 'Документ о смене ФИО', note: 'Если фамилия или имя менялись' }
+	]
+	const admitDates = [
+		{ date: '20 июня 2027', label: 'Старт приёма', note: 'Приём заявлений и документов', start: true },
+		{ date: 'до 25 августа', label: 'Сдающим испытания', note: 'Окончание приёма документов' },
+		{ date: 'до 27 августа', label: 'По результатам ЕГЭ', note: 'Окончание приёма документов' },
+		{ date: 'до 28 августа', label: 'Зачисление', note: 'Приказ о зачислении на очную форму' }
+	]
+	const admitPays = [
+		{ title: 'Оплата по договору', text: 'Условия и график оплаты прописаны в договоре — без скрытых платежей.' },
+		{ title: 'Налоговый вычет', text: 'Родители могут вернуть до 13% стоимости обучения через налоговую.' },
+		{ title: 'Образовательный кредит', text: 'Кредит с господдержкой под 3% годовых на срок до 15 лет.' }
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Абитуриенту', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Абитуриенту
+			p.directions-banner__lead Приём на бакалавриат с 2027/2028 учебного года: шаги поступления, документы, сроки и оплата в одном месте.
+
+section.section.admit-steps
+	.container
+		.admit-head
+			h2.admit-head__title Как поступить — 5 шагов
+			p.admit-head__lead Поступление по результатам ЕГЭ или внутренних испытаний: русский язык и два профильных предмета.
+		ol.admit-steps__list
+			svg.admit-steps__wave(viewBox='0 -8 2008 72', fill='none', aria-hidden='true', focusable='false')
+				path(d='M4.00061 26.5C179.001 -3.5 329.001 -3.5 504.001 26.5C679.001 56.5 829.001 56.5 1004 26.5C1179 -3.5 1329 -3.5 1504 26.5C1679 56.5 1829 56.5 2004 26.5', stroke='currentColor', stroke-width='8', stroke-linecap='round')
+			each step, index in admitSteps
+				li.admit-steps__item
+					span.admit-steps__num.nums= String(index + 1).padStart(2, '0')
+					h3.admit-steps__title= step.title
+					p.admit-steps__text= step.text
+
+section.section.admit-docs
+	.container
+		.admit-head
+			h2.admit-head__title Документы для поступления
+			p.admit-head__lead Подать документы можно только лично (ул. Тельмана, 2) или через Госуслуги.
+		.admit-docs__row
+			.admit-docs__list
+				.admit-docs__progress
+					p.admit-docs__progress-row
+						span.admit-docs__progress-title Отметь, что уже собрано
+						span.admit-docs__count.js-admit-count 0 из #{admitDocs.length}
+					span.admit-docs__bar(role='progressbar', aria-valuemin='0', aria-valuemax=admitDocs.length, aria-valuenow='0', aria-label='Собрано документов')
+						span.admit-docs__fill.js-admit-fill
+				ul.admit-docs__items.js-admit-docs
+					each doc in admitDocs
+						li.admit-docs__item
+							label.admit-docs__label
+								input.admit-docs__input(type='checkbox', name='document', value=doc.id)
+								span.admit-docs__box(aria-hidden='true')
+								span.admit-docs__text
+									span.admit-docs__name= doc.title
+									span.admit-docs__note= doc.note
+				p.admit-docs__hint Отметки сохраняются на этом устройстве — можно собирать документы постепенно и вернуться к списку позже.
+			article.admit-docs__card
+				h3.admit-docs__card-title Подай документы через Госуслуги
+				p.admit-docs__card-text Найди университет на Госуслугах и отправь заявление из личного кабинета — или приходи в приёмную комиссию с оригиналами документов.
+				+btn('Перейти на Госуслуги', '#')(class='btn--white', target='_blank', rel='noopener noreferrer')
+				p.admit-docs__help Нужна помощь? #[a.nums(href='tel:+79188269044') +7 (918) 826-90-44]
+
+section.section.admit-dates
+	.container
+		h2.admit-head__title Сроки приёма
+		ol.admit-dates__list
+			each item in admitDates
+				li.admit-dates__item(class=item.start && 'admit-dates__item--start')
+					span.admit-dates__rail(aria-hidden='true')
+						span.admit-dates__dot
+						span.admit-dates__line
+					span.admit-dates__copy
+						span.admit-dates__date= item.date
+						span.admit-dates__label= item.label
+						span.admit-dates__note= item.note
+
+section.section.admit-pay
+	.container
+		.admit-head
+			h2.admit-head__title Стоимость и оплата
+			p.admit-head__lead Обучение только на платной основе — бюджетных мест нет. Стоимость обучения будет объявлена перед стартом приёма в 2027 году.
+		ul.admit-pay__list
+			each item in admitPays
+				li.admit-pay__item
+					h3.admit-pay__title= item.title
+					p.admit-pay__text= item.text

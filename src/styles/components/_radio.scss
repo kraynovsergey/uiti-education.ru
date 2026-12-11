@@ -1,0 +1,60 @@
+@use '../base/helpers' as *;
+
+.radio {
+	position: relative;
+
+	display: flex;
+	gap: rem(12);
+	align-items: center;
+
+	cursor: pointer;
+
+	&__input {
+		@include sr-only;
+	}
+
+	&__box {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: rem(22);
+		height: rem(22);
+
+		background-color: rgb(var(--color-white));
+		border: rem(1.5) solid rgb(var(--color-muted));
+		border-radius: 50%;
+
+		&::after {
+			width: rem(10);
+			height: rem(10);
+
+			background-color: rgb(var(--color-primary-700));
+			border-radius: 50%;
+			opacity: 0;
+
+			content: '';
+		}
+	}
+
+	&__label {
+		color: rgb(var(--color-text));
+		font-weight: 400;
+		font-size: rem(16);
+		font-family: var(--font-family-display);
+		line-height: 1.4;
+	}
+
+	&__input:checked + &__box {
+		border: rem(2) solid rgb(var(--color-primary-700));
+
+		&::after {
+			opacity: 1;
+		}
+	}
+
+	&__input:focus-visible + &__box {
+		outline: rem(2) solid rgb(var(--color-primary-700));
+		outline-offset: rem(3);
+	}
+}

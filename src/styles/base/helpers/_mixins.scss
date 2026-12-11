@@ -1,0 +1,428 @@
+/* https://github.com/aleksanderlamkov/future-tech/blob/main/styles/helpers/_mixins.scss */
+
+@use 'sass:math';
+@use 'functions' as *;
+@use 'media' as *;
+
+@mixin font-face($font-family, $url, $weight: normal, $style: normal) {
+	@font-face {
+		font-weight: $weight;
+		font-family: '#{$font-family}';
+		font-style: $style;
+		font-display: swap;
+		src:
+			local('#{$font-family}'),
+			url('#{$url}.woff') format('woff'),
+			url('#{$url}.woff2') format('woff2');
+	}
+}
+
+@mixin hide($animation: false) {
+	visibility: hidden;
+	opacity: 0;
+
+	pointer-events: none;
+	@if $animation {
+		transition:
+			opacity var(--transition),
+			visibility var(--transition);
+	}
+}
+
+@mixin show($animation: false) {
+	visibility: visible;
+	opacity: 1;
+
+	pointer-events: unset;
+	@if $animation {
+		transition:
+			opacity var(--transition),
+			visibility var(--transition);
+	}
+}
+
+@mixin fluid-text($max: 48, $min: 16) {
+	font-size: fluid($max, $min);
+}
+
+@mixin flex-center($isInline: false) {
+	@if $isInline {
+		display: inline-flex;
+	} @else {
+		display: flex;
+	}
+
+	align-items: center;
+	justify-content: center;
+}
+
+@mixin flex-center-y($isInline: false) {
+	@if $isInline {
+		display: inline-flex;
+	} @else {
+		display: flex;
+	}
+
+	align-items: center;
+}
+
+@mixin flex-center-x($isInline: false) {
+	@if $isInline {
+		display: inline-flex;
+	} @else {
+		display: flex;
+	}
+
+	justify-content: center;
+}
+
+@mixin flex-column($isInline: false) {
+	@if $isInline {
+		display: inline-flex;
+	} @else {
+		display: flex;
+	}
+
+	flex-direction: column;
+}
+
+@mixin abs-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+
+	transform: translate(-50%, -50%);
+}
+
+@mixin abs-x {
+	position: absolute;
+	left: 50%;
+
+	translate: -50% 0;
+	//transform: translateX(-50%);
+}
+
+@mixin abs-y {
+	position: absolute;
+	top: 50%;
+
+	translate: 0 -50%;
+	//transform: translateY(-50%);
+}
+
+@mixin square($size) {
+	width: $size;
+	height: $size;
+}
+
+@mixin min-max-width($size) {
+	min-width: $size;
+	max-width: $size;
+}
+
+@mixin min-max-height($size) {
+	min-height: $size;
+	max-height: $size;
+}
+
+@mixin focus-ring {
+	&:focus-visible {
+		outline: rem(2) solid currentColor;
+		outline-offset: rem(3);
+	}
+}
+
+@mixin type-h1 {
+	font-weight: 700;
+	font-family: var(--font-family-display);
+	line-height: 1;
+
+	@include fluid-text(64, 34);
+
+	@include mobile {
+		line-height: 1.1;
+	}
+}
+
+@mixin type-h2 {
+	font-weight: 700;
+	font-family: var(--font-family-display);
+	line-height: 1;
+
+	@include fluid-text(50, 28);
+
+	@include mobile {
+		line-height: 1.1;
+	}
+}
+
+@mixin type-h3 {
+	font-weight: 700;
+	font-family: var(--font-family-display);
+	line-height: 1.1;
+
+	@include fluid-text(40, 24);
+
+	@include mobile {
+		line-height: 1.15;
+	}
+}
+
+@mixin type-h4 {
+	font-weight: 600;
+	font-family: var(--font-family-display);
+	line-height: 1.3;
+
+	@include fluid-text(28, 20);
+}
+
+@mixin type-h5 {
+	font-weight: 600;
+	font-family: var(--font-family-display);
+	line-height: 1.3;
+
+	@include fluid-text(22, 20);
+}
+
+@mixin type-body-l {
+	font-weight: 400;
+	font-family: var(--font-family-display);
+	line-height: 1.4;
+
+	@include fluid-text(20, 18);
+}
+
+@mixin type-body-m {
+	font-weight: 400;
+	font-family: var(--font-family-display);
+	line-height: 1.4;
+
+	@include fluid-text(18, 16);
+}
+
+@mixin type-body-s {
+	font-weight: 400;
+	font-family: var(--font-family-display);
+	line-height: 1.4;
+
+	@include fluid-text(16, 14);
+}
+
+@mixin type-button {
+	font-weight: 600;
+	font-family: var(--font-family-display);
+	line-height: 1.1;
+
+	@include fluid-text(18, 16);
+}
+
+@mixin type-nav {
+	font-weight: 600;
+	font-size: rem(18);
+	font-family: var(--font-family-text);
+	line-height: 1.4;
+}
+
+@mixin type-caption {
+	font-weight: 500;
+	font-size: rem(14);
+	font-family: var(--font-family-text);
+	line-height: 1.3;
+}
+
+@mixin type-tag {
+	font-weight: 600;
+	font-size: rem(14);
+	font-family: var(--font-family-text);
+	line-height: 1.3;
+}
+
+@mixin type-number {
+	font-weight: 700;
+	font-family: var(--font-family-display);
+	line-height: 1;
+
+	@include fluid-text(56, 40);
+}
+
+@mixin button {
+	position: relative;
+
+	&::before {
+		@include abs-center;
+		@include square(rem(44));
+
+		content: '';
+	}
+}
+
+@mixin sr-only {
+	position: absolute !important;
+
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+
+	white-space: nowrap !important;
+
+	border: 0 !important;
+
+	clip-path: inset(100%) !important;
+}
+
+@mixin full-vw-centered-line($property: top, $left: 50%, $right: auto, $translate: -50%) {
+	position: relative;
+
+	&::before {
+		position: absolute;
+		right: $right;
+		left: $left;
+		#{$property}: 0; // top или bottom
+
+		width: var(--100vw);
+		height: rem(1);
+
+		background-color: rgb(var(--color-line));
+
+		translate: $translate;
+
+		content: '';
+	}
+}
+
+@mixin full-vw-line($vertical: bottom, $horizontal: left) {
+	position: relative;
+
+	&::before,
+	&::after {
+		position: absolute;
+
+		width: calc((var(--100vw) - var(--container-width)) / 2);
+		min-width: var(--container-padding-x);
+		height: rem(1);
+
+		background-color: rgb(var(--color-line));
+	}
+
+	@if $vertical == top {
+		&::before {
+			bottom: 100%;
+
+			content: '';
+		}
+	} @else if $vertical == bottom {
+		&::after {
+			top: 100%;
+
+			content: '';
+		}
+	}
+
+	@if $horizontal == left {
+		&::before,
+		&::after {
+			right: 100%;
+		}
+	} @else if $horizontal == right {
+		&::before,
+		&::after {
+			left: 100%;
+		}
+	}
+}
+
+.sr-only {
+	@include sr-only;
+}
+
+.hidden-laptop {
+	@include laptop {
+		display: none !important;
+	}
+}
+
+.visible-laptop {
+	@include laptop-above {
+		display: none !important;
+	}
+}
+
+.hidden-tablet-13 {
+	@include tablet-13 {
+		display: none !important;
+	}
+}
+
+.visible-tablet-13 {
+	@include tablet-13-above {
+		display: none !important;
+	}
+}
+
+.hidden-tablet-11 {
+	@include tablet-11 {
+		display: none !important;
+	}
+}
+
+.visible-tablet-11 {
+	@include tablet-11-above {
+		display: none !important;
+	}
+}
+
+.hidden-tablet {
+	@include tablet {
+		display: none !important;
+	}
+}
+
+.visible-tablet {
+	@include tablet-above {
+		display: none !important;
+	}
+}
+
+.hidden-mobile {
+	@include mobile {
+		display: none !important;
+	}
+}
+
+.visible-mobile {
+	@include mobile-above {
+		display: none !important;
+	}
+}
+
+.hidden-mobile-s {
+	@include mobile-s {
+		display: none !important;
+	}
+}
+
+.visible-mobile-s {
+	@include mobile-s-above {
+		display: none !important;
+	}
+}
+
+.is-lock {
+	overflow: hidden;
+}
+
+.grid {
+	--gridColumns: 1;
+
+	display: grid;
+	grid-template-columns: repeat(var(--gridColumns), minmax(0, 1fr));
+	gap: var(--gap);
+
+	@for $i from 2 through 12 {
+		&--#{$i} {
+			--gridColumns: #{$i};
+		}
+	}
+}

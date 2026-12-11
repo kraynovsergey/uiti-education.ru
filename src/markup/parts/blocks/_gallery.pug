@@ -1,0 +1,100 @@
+-
+	const galleryRubrics = [
+		{ text: 'Все альбомы', href: 'galereya.html', current: true },
+		{ text: 'События', href: '#' },
+		{ text: 'Учёба', href: '#' },
+		{ text: 'Спорт', href: '#' },
+		{ text: 'Выпускной', href: '#' },
+		{ text: 'Кампус', href: '#' }
+	]
+	const galleryAlbums = [
+		{
+			title: 'Посвящение в студенты',
+			date: '2026-09-05',
+			dateLabel: '5 сентября 2026',
+			count: '48 фото',
+			image: 'album-1',
+			alt: 'Студенты за ноутбуками в аудитории'
+		},
+		{
+			title: 'День открытых дверей',
+			date: '2026-08-24',
+			dateLabel: '24 августа 2026',
+			count: '36 фото',
+			image: 'album-2',
+			alt: 'Занятие в компьютерном классе'
+		},
+		{
+			title: 'Занятия в компьютерных аудиториях',
+			date: '2026-08-18',
+			dateLabel: '18 августа 2026',
+			count: '62 фото',
+			image: 'album-1',
+			alt: 'Студенты работают за компьютерами'
+		},
+		{
+			title: 'Начало учебного года',
+			date: '2026-06-30',
+			dateLabel: '30 июня 2026',
+			count: '120 фото',
+			image: 'album-2',
+			alt: 'Студенты на занятии в аудитории'
+		},
+		{
+			title: 'Спорт в гимнастическом зале',
+			date: '2026-05-20',
+			dateLabel: '20 мая 2026',
+			count: '54 фото',
+			image: 'album-1',
+			alt: 'Студенты за работой в компьютерном классе'
+		},
+		{
+			title: 'Лаборатория цифровых решений',
+			date: '2026-04-10',
+			dateLabel: '10 апреля 2026',
+			count: '24 фото',
+			image: 'album-2',
+			alt: 'Занятие в лаборатории цифровых решений'
+		}
+	]
+
+section.directions-banner
+	.directions-banner__decor(aria-hidden='true')
+		img.directions-banner__shape.directions-banner__shape--desktop(src='img/directions/banner.svg', alt='', width='1920', height='400')
+		img.directions-banner__shape.directions-banner__shape--mobile(src='img/directions/banner-mobile.svg', alt='', width='375', height='290')
+		span.directions-banner__blob
+		img.directions-banner__wave(src='img/directions/wave.svg', alt='', width='1004', height='74')
+	.container.directions-banner__content
+		+breadcrumbs([{ text: 'Главная', href: 'index.html' }, { text: 'Галерея', href: pageLink, current: true }])(class='breadcrumbs--purple')
+		.directions-banner__copy
+			h1.directions-banner__title Галерея
+			p.directions-banner__lead Жизнь университета в фотографиях: события, учёба, спорт и праздники.
+
+section.section.gallery
+	.container.gallery__body
+		nav.gallery__rubrics(aria-label='Категории альбомов')
+			each rubric in galleryRubrics
+				a.chip(href=rubric.href, class=rubric.current && 'is-active', aria-current=rubric.current && 'page')= rubric.text
+		ul.gallery__grid
+			each album in galleryAlbums
+				li
+					a.album(href='albom.html')
+						span.album__cover
+							+picture('img/gallery/' + album.image + '@1x.jpg', 'album__photo picture picture--cover')(width='531', height='360', alt=album.alt)
+							span.album__count
+								+icon('icon-image')
+								span= album.count
+						span.album__body
+							time.album__date(datetime=album.date)= album.dateLabel
+							h2.album__title= album.title
+		nav.gallery__pages.pagination(aria-label='Страницы')
+			a.pagination__btn(href='#', aria-label='Предыдущая страница')
+				+icon('icon-chevron')(class='pagination__arrow pagination__arrow--prev')
+			a.pagination__btn.is-active(href='galereya.html', aria-current='page') 1
+			a.pagination__btn(href='#') 2
+			a.pagination__btn(href='#') 3
+			span.pagination__ellipsis(aria-hidden='true') …
+			a.pagination__btn(href='#') 8
+			a.pagination__btn(href='#', aria-label='Следующая страница')
+				+icon('icon-chevron')(class='pagination__arrow pagination__arrow--next')
+		a.gallery__more.btn.btn--m.btn--light.btn--block(href='#') Показать ещё
