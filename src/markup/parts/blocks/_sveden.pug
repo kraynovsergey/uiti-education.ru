@@ -41,9 +41,7 @@ section.section.sveden
         if block.title
           h2.sveden__subtitle= block.title
         if block.rows
-          dl.sveden-table
-            each row in block.rows
-              +sveden-row(row)
+          +sveden-table(block.rows)
         if block.docs
           .sveden-docs
             each doc in block.docs

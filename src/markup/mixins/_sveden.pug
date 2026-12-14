@@ -554,16 +554,17 @@
     }
   ]
 
-mixin sveden-row(row)
-  .sveden-table__row
-    dt.sveden-table__key= row.key
-    dd.sveden-table__value
-      if row.href
-        a.sveden-table__link(href=row.href, class=row.nums ? 'nums' : false, target=row.blank ? '_blank' : false, rel=row.blank ? 'noopener noreferrer' : false)= row.value
-      else if row.nums
-        span.nums= row.value
-      else
-        = row.value
+mixin sveden-table(rows)
+  table
+    tbody
+      each row in rows
+        tr
+          td= row.key
+          td
+            if row.href
+              a(href=row.href, target=row.blank ? '_blank' : false, rel=row.blank ? 'noopener noreferrer' : false)= row.value
+            else
+              = row.value
 
 mixin sveden-doc(doc)
   a.sveden-doc(href=doc.href || '#', target='_blank', rel='noopener noreferrer')

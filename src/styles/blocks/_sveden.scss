@@ -53,8 +53,123 @@
 		gap: rem(32);
 		min-width: 0;
 
+		container-type: inline-size;
+
 		@include tablet {
 			gap: rem(20);
+		}
+
+		figure {
+			max-width: 100%;
+			margin: 0;
+		}
+
+		table {
+			display: block;
+			width: 100%;
+			max-width: 100%;
+			margin: 0;
+			overflow-x: auto;
+			scrollbar-width: none;
+
+			border: 0;
+
+			@include tablet {
+				width: calc(100% + var(--container-padding-x) * 2);
+				max-width: none;
+				margin-inline: calc(var(--container-padding-x) * -1);
+			}
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+
+			thead,
+			tbody,
+			tfoot {
+				display: table;
+				width: 100%;
+				min-width: rem(600);
+
+				table-layout: fixed;
+				border-collapse: collapse;
+				border-spacing: 0;
+
+				@include tablet {
+					width: 100cqw;
+					margin-inline: var(--container-padding-x);
+				}
+
+				@include mobile-s {
+					min-width: calc(70vw + #{rem(220)});
+				}
+			}
+
+			th,
+			td {
+				margin: 0;
+				padding: rem(20) 0;
+
+				color: rgb(var(--color-text));
+				font-weight: 400;
+				font-size: rem(18);
+				font-family: var(--font-family-display);
+				font-variant-numeric: lining-nums tabular-nums;
+				line-height: 1.4;
+				text-align: left;
+				vertical-align: top;
+
+				background: none;
+				border: 0;
+				border-bottom: rem(1) solid rgb(var(--color-line));
+
+				@include tablet {
+					padding-top: rem(16);
+					padding-bottom: rem(16);
+
+					font-size: rem(16);
+				}
+			}
+
+			th:first-child,
+			td:first-child {
+				width: rem(380);
+				min-width: rem(380);
+				padding-right: rem(40);
+
+				color: rgb(var(--color-muted));
+				font-size: rem(16);
+
+				@include tablet {
+					font-size: rem(14);
+				}
+
+				@include mobile-s {
+					width: 70vw;
+					min-width: 70vw;
+				}
+			}
+
+			th:last-child,
+			td:last-child {
+				min-width: rem(220);
+			}
+
+			p {
+				margin: 0;
+			}
+
+			a {
+				color: inherit;
+
+				text-decoration: none;
+
+				@include hover {
+					color: rgb(var(--color-primary-700));
+				}
+
+				@include focus-ring;
+			}
 		}
 	}
 
@@ -268,66 +383,6 @@
 			height: rem(18);
 			margin-left: auto;
 		}
-	}
-}
-
-.sveden-table {
-	display: flex;
-	flex-direction: column;
-	margin: 0;
-
-	&__row {
-		display: grid;
-		grid-template-columns: rem(340) minmax(0, 1fr);
-		gap: rem(40);
-		align-items: start;
-		padding: rem(20) 0;
-
-		border-bottom: rem(1) solid rgb(var(--color-line));
-
-		@include tablet {
-			grid-template-columns: minmax(0, 1fr);
-			gap: rem(6);
-			padding: rem(16) 0;
-		}
-	}
-
-	&__key,
-	&__value {
-		margin: 0;
-
-		font-weight: 400;
-		font-family: var(--font-family-display);
-	}
-
-	&__key {
-		color: rgb(var(--color-muted));
-		font-size: rem(16);
-		line-height: 1.4;
-
-		@include tablet {
-			font-size: rem(14);
-		}
-	}
-
-	&__value {
-		color: rgb(var(--color-text));
-		font-size: rem(18);
-		line-height: 1.4;
-
-		@include tablet {
-			font-size: rem(16);
-		}
-	}
-
-	&__link {
-		color: inherit;
-
-		@include hover {
-			color: rgb(var(--color-primary-700));
-		}
-
-		@include focus-ring;
 	}
 }
 

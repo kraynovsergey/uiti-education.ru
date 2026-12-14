@@ -33,28 +33,32 @@ section.section.sveden
 			.sveden-docs
 				+sveden-doc({ title: 'Правила приёма в АНО ВО УИТИ на 2027/2028 учебный год', note: svedenPending })
 			h3.sveden__subtitle Направления и количество мест
-			dl.sveden-table
-				+sveden-row({ key: '27.03.03 Системный анализ и управление', value: 'Очная · 4 года · места по договорам — нет данных — предоставит университет' })
-				+sveden-row({ key: '43.03.02 Туризм', value: 'Очная · 4 года · места по договорам — нет данных — предоставит университет' })
-				+sveden-row({ key: 'Бюджетные места', value: 'Нет' })
+			+sveden-table([
+				{ key: '27.03.03 Системный анализ и управление', value: 'Очная · 4 года · места по договорам — нет данных — предоставит университет' },
+				{ key: '43.03.02 Туризм', value: 'Очная · 4 года · места по договорам — нет данных — предоставит университет' },
+				{ key: 'Бюджетные места', value: 'Нет' }
+			])
 			h3.sveden__subtitle Сроки приёма
-			dl.sveden-table
-				+sveden-row({ key: 'Начало приёма документов', value: '20 июня 2027', nums: true })
-				+sveden-row({ key: 'Окончание приёма документов', value: svedenPending })
-				+sveden-row({ key: 'Вступительные испытания', value: svedenPending })
-				+sveden-row({ key: 'Зачисление', value: svedenPending })
+			+sveden-table([
+				{ key: 'Начало приёма документов', value: '20 июня 2027' },
+				{ key: 'Окончание приёма документов', value: svedenPending },
+				{ key: 'Вступительные испытания', value: svedenPending },
+				{ key: 'Зачисление', value: svedenPending }
+			])
 			h3.sveden__subtitle Вступительные испытания
-			dl.sveden-table
-				+sveden-row({ key: '27.03.03 Системный анализ и управление', value: svedenPending })
-				+sveden-row({ key: '43.03.02 Туризм', value: svedenPending })
+			+sveden-table([
+				{ key: '27.03.03 Системный анализ и управление', value: svedenPending },
+				{ key: '43.03.02 Туризм', value: svedenPending }
+			])
 			h3.sveden__subtitle Списки и приказы
 			.sveden-docs
 				+sveden-doc({ title: 'Списки лиц, подавших документы', note: 'Публикуются с началом приёма' })
 				+sveden-doc({ title: 'Конкурсные списки', note: 'Публикуются с началом приёма' })
 				+sveden-doc({ title: 'Приказы о зачислении', note: 'Публикуются после зачисления' })
 			h3.sveden__subtitle Как подать документы
-			dl.sveden-table
-				+sveden-row({ key: 'Способы подачи', value: 'Лично в приёмной комиссии или через Госуслуги' })
-				+sveden-row({ key: 'Адрес приёмной комиссии', value: '362021, г. Владикавказ, ул. Тельмана, д. 2' })
-				+sveden-row({ key: 'Телефон', value: '+7 (918) 826-90-44', href: 'tel:+79188269044', nums: true })
+			+sveden-table([
+				{ key: 'Способы подачи', value: 'Лично в приёмной комиссии или через Госуслуги' },
+				{ key: 'Адрес приёмной комиссии', value: '362021, г. Владикавказ, ул. Тельмана, д. 2' },
+				{ key: 'Телефон', value: '+7 (918) 826-90-44', href: 'tel:+79188269044' }
+			])
 			p.sveden__updated Дата обновления: 1 сентября 2026
